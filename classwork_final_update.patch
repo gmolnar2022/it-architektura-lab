@@ -1,0 +1,160 @@
+diff --git a/docs/teacher/modules/classwork.js b/docs/teacher/modules/classwork.js
+index dfea468..7981a31 100644
+--- a/docs/teacher/modules/classwork.js
++++ b/docs/teacher/modules/classwork.js
+@@ -47,6 +47,7 @@ export function classwork(host, group) {
+   let active = true;
+   let request = 0;
+   let revision;
++  let overrides = {};
+   let busy = false;
+   const add = (parent, tag, text) => {
+     const element = document.createElement(tag);
+@@ -163,9 +164,27 @@ export function classwork(host, group) {
+       const line = add(body, 'tr');
+       add(line, 'th', row.student_id).scope = 'row';
+       for (const value of [row.group || '—', statuses[row.status], row.versions,
+-        score(row.rule_points), score(row.content_points), score(row.delta), score(row.final_points)]) {
++        score(row.rule_points), score(row.content_points), score(row.delta)]) {
+         add(line, 'td', value);
+       }
++      const finalCell = add(line, 'td');
++      if (row.status === 'draft') {
++        const suggested = Number.isFinite(row.content_points) && row.content_points >= 12 ? 1 : 0;
++        const saved = overrides[row.week + '/' + row.student_id];
++        const select = add(finalCell, 'select');
++        select.setAttribute('aria-label', `${row.student_id} · ${row.week}. hét · Végleges`);
++        add(select, 'option', `Automatikus · ${suggested}`).value = 'auto';
++        add(select, 'option', '0').value = '0';
++        add(select, 'option', '1').value = '1';
++        select.value = saved == null ? 'auto' : String(saved);
++        select.disabled = busy || revision == null || imported.origin !== 'storage';
++        select.onchange = () => storageAction('setFinal', {
++          week: row.week, student_id: row.student_id,
++          value: select.value === 'auto' ? null : Number(select.value)
++        });
++      } else {
++        finalCell.textContent = row.status === 'missing' ? '0' : '—';
++      }
+       const action = add(line, 'td');
+       if (row.status !== 'missing' && row.tasks.length) {
+         const button = add(action, 'button', 'Részletek');
+@@ -176,11 +195,12 @@ export function classwork(host, group) {
+     }
+   }
+ 
+-  async function storageAction(action) {
++  async function storageAction(action, fields = {}) {
+     if (busy || !active) return;
+     const functionKey = key.value.trim();
+     if (!functionKey) {
+       message.textContent = 'Add meg a modul Function-kulcsát.';
++      render();
+       return;
+     }
+     if (action === 'import' && (revision === undefined || imported?.origin !== 'file')) return;
+@@ -193,16 +213,24 @@ export function classwork(host, group) {
+         const stored = await classworkApi({action}, functionKey);
+         if (!active) return;
+         revision = stored.revision;
++        overrides = stored.overrides || {};
+         if (stored.rows.length && imported?.origin !== 'file') {
+           imported = {name: 'Tárolt előértékelés', origin: 'storage', rows: parseClasswork(JSON.stringify(stored.rows))};
+         }
+         message.textContent = stored.rows.length
+           ? `${stored.rows.length} tárolt értékelési sor.`
+           : 'Még nincs tárolt értékelés.';
++      } else if (action === 'setFinal') {
++        const saved = await classworkApi({action, revision, ...fields}, functionKey);
++        if (!active) return;
++        revision = saved.revision;
++        overrides = saved.overrides;
++        message.textContent = 'Végleges érték mentve.';
+       } else {
+         const saved = await classworkApi({action, revision, rows: imported.rows}, functionKey);
+         if (!active) return;
+         revision = saved.revision;
++        overrides = saved.overrides || {};
+         imported.origin = 'storage';
+         message.textContent = `${saved.count} értékelési sor mentve.`;
+       }
+diff --git a/teacher/modules/classwork.js b/teacher/modules/classwork.js
+index dfea468..7981a31 100644
+--- a/teacher/modules/classwork.js
++++ b/teacher/modules/classwork.js
+@@ -47,6 +47,7 @@ export function classwork(host, group) {
+   let active = true;
+   let request = 0;
+   let revision;
++  let overrides = {};
+   let busy = false;
+   const add = (parent, tag, text) => {
+     const element = document.createElement(tag);
+@@ -163,9 +164,27 @@ export function classwork(host, group) {
+       const line = add(body, 'tr');
+       add(line, 'th', row.student_id).scope = 'row';
+       for (const value of [row.group || '—', statuses[row.status], row.versions,
+-        score(row.rule_points), score(row.content_points), score(row.delta), score(row.final_points)]) {
++        score(row.rule_points), score(row.content_points), score(row.delta)]) {
+         add(line, 'td', value);
+       }
++      const finalCell = add(line, 'td');
++      if (row.status === 'draft') {
++        const suggested = Number.isFinite(row.content_points) && row.content_points >= 12 ? 1 : 0;
++        const saved = overrides[row.week + '/' + row.student_id];
++        const select = add(finalCell, 'select');
++        select.setAttribute('aria-label', `${row.student_id} · ${row.week}. hét · Végleges`);
++        add(select, 'option', `Automatikus · ${suggested}`).value = 'auto';
++        add(select, 'option', '0').value = '0';
++        add(select, 'option', '1').value = '1';
++        select.value = saved == null ? 'auto' : String(saved);
++        select.disabled = busy || revision == null || imported.origin !== 'storage';
++        select.onchange = () => storageAction('setFinal', {
++          week: row.week, student_id: row.student_id,
++          value: select.value === 'auto' ? null : Number(select.value)
++        });
++      } else {
++        finalCell.textContent = row.status === 'missing' ? '0' : '—';
++      }
+       const action = add(line, 'td');
+       if (row.status !== 'missing' && row.tasks.length) {
+         const button = add(action, 'button', 'Részletek');
+@@ -176,11 +195,12 @@ export function classwork(host, group) {
+     }
+   }
+ 
+-  async function storageAction(action) {
++  async function storageAction(action, fields = {}) {
+     if (busy || !active) return;
+     const functionKey = key.value.trim();
+     if (!functionKey) {
+       message.textContent = 'Add meg a modul Function-kulcsát.';
++      render();
+       return;
+     }
+     if (action === 'import' && (revision === undefined || imported?.origin !== 'file')) return;
+@@ -193,16 +213,24 @@ export function classwork(host, group) {
+         const stored = await classworkApi({action}, functionKey);
+         if (!active) return;
+         revision = stored.revision;
++        overrides = stored.overrides || {};
+         if (stored.rows.length && imported?.origin !== 'file') {
+           imported = {name: 'Tárolt előértékelés', origin: 'storage', rows: parseClasswork(JSON.stringify(stored.rows))};
+         }
+         message.textContent = stored.rows.length
+           ? `${stored.rows.length} tárolt értékelési sor.`
+           : 'Még nincs tárolt értékelés.';
++      } else if (action === 'setFinal') {
++        const saved = await classworkApi({action, revision, ...fields}, functionKey);
++        if (!active) return;
++        revision = saved.revision;
++        overrides = saved.overrides;
++        message.textContent = 'Végleges érték mentve.';
+       } else {
+         const saved = await classworkApi({action, revision, rows: imported.rows}, functionKey);
+         if (!active) return;
+         revision = saved.revision;
++        overrides = saved.overrides || {};
+         imported.origin = 'storage';
+         message.textContent = `${saved.count} értékelési sor mentve.`;
+       }

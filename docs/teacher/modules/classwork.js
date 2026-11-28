@@ -1,3 +1,5 @@
+import {classworkApi} from '../api.js';
+
 const statuses = {
   draft: 'Előzetes',
   missing: 'Hiányzik',
@@ -44,6 +46,8 @@ export function parseClasswork(raw) {
 export function classwork(host, group) {
   let active = true;
   let request = 0;
+  let revision;
+  let busy = false;
   const add = (parent, tag, text) => {
     const element = document.createElement(tag);
     if (text != null) element.textContent = String(text);
@@ -57,6 +61,15 @@ export function classwork(host, group) {
   const file = add(fileLabel, 'input');
   file.type = 'file';
   file.accept = '.json,application/json';
+
+  const storage = add(host, 'div');
+  storage.className = 'toolbar';
+  const key = add(add(storage, 'label', 'Órai feladatsorok Function-kulcsa '), 'input');
+  key.type = 'password';
+  key.autocomplete = 'off';
+  const loadButton = add(storage, 'button', 'Tárolt értékelés ellenőrzése');
+  const saveButton = add(storage, 'button', 'Import mentése');
+  loadButton.type = saveButton.type = 'button';
 
   const toolbar = add(host, 'div');
   toolbar.className = 'toolbar';
@@ -125,6 +138,8 @@ export function classwork(host, group) {
     detail.replaceChildren();
     count.textContent = '';
     toolbar.hidden = !imported;
+    saveButton.disabled = busy || revision === undefined || imported?.origin !== 'file';
+    loadButton.disabled = busy;
     if (!imported) return;
 
     const selectedWeek = Number(week.value);
@@ -161,20 +176,66 @@ export function classwork(host, group) {
     }
   }
 
+  async function storageAction(action) {
+    if (busy || !active) return;
+    const functionKey = key.value.trim();
+    if (!functionKey) {
+      message.textContent = 'Add meg a modul Function-kulcsát.';
+      return;
+    }
+    if (action === 'import' && (revision === undefined || imported?.origin !== 'file')) return;
+    busy = true;
+    file.disabled = true;
+    ++request;
+    render();
+    try {
+      if (action === 'list') {
+        const stored = await classworkApi({action}, functionKey);
+        if (!active) return;
+        revision = stored.revision;
+        if (stored.rows.length && imported?.origin !== 'file') {
+          imported = {name: 'Tárolt előértékelés', origin: 'storage', rows: parseClasswork(JSON.stringify(stored.rows))};
+        }
+        message.textContent = stored.rows.length
+          ? `${stored.rows.length} tárolt értékelési sor.`
+          : 'Még nincs tárolt értékelés.';
+      } else {
+        const saved = await classworkApi({action, revision, rows: imported.rows}, functionKey);
+        if (!active) return;
+        revision = saved.revision;
+        imported.origin = 'storage';
+        message.textContent = `${saved.count} értékelési sor mentve.`;
+      }
+    } catch (error) {
+      if (active) {
+        revision = undefined;
+        message.textContent = error.message;
+      }
+    } finally {
+      busy = false;
+      if (active) {
+        file.disabled = false;
+        render();
+      }
+    }
+  }
+  loadButton.onclick = () => storageAction('list');
+  saveButton.onclick = () => storageAction('import');
+
   file.onchange = async () => {
     const selected = file.files[0];
     if (!selected) return;
-    const revision = ++request;
+    const fileRequest = ++request;
     try {
       const rows = parseClasswork(await selected.text());
-      if (!active || revision !== request) return;
-      imported = {name: selected.name, rows};
+      if (!active || fileRequest !== request) return;
+      imported = {name: selected.name, origin: 'file', rows};
       message.textContent = `${imported.name} · ${rows.length} sor betöltve.`;
       render();
     } catch (error) {
-      if (active && revision === request) message.textContent = error.message;
+      if (active && fileRequest === request) message.textContent = error.message;
     } finally {
-      if (active && revision === request) file.value = '';
+      if (active && fileRequest === request) file.value = '';
     }
   };
   week.onchange = render;

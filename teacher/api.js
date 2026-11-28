@@ -8,3 +8,16 @@ export async function gradesApi(body,key){if(!credentials)throw Error('Jelentkez
 
 export async function attendanceApi(body,key){if(!credentials)throw Error('Jelentkezz be.');const r=await fetch(base.replace(/itarchTeacherProjects$/,'itarchTeacherAttendance'),{method:'POST',headers:{'Content-Type':'application/json','x-functions-key':key,'x-itarch-teacher-secret':credentials.secret},body:JSON.stringify(body),cache:'no-store'});const data=await r.json();if(!r.ok)throw Error(data.error||`HTTP ${r.status}`);return data;}
 export async function homeworkApi(body,key){if(!credentials)throw Error('Jelentkezz be.');const r=await fetch(base.replace(/itarchTeacherProjects$/,'itarchTeacherHomework'),{method:'POST',headers:{'Content-Type':'application/json','x-functions-key':key,'x-itarch-teacher-secret':credentials.secret},body:JSON.stringify(body),cache:'no-store'});const data=await r.json();if(!r.ok)throw Error(data.error||`HTTP ${r.status}`);return data;}
+
+export async function classworkApi(body, key) {
+  if (!credentials) throw Error('Jelentkezz be.');
+  const response = await fetch(base.replace(/itarchTeacherProjects$/, 'itarchTeacherClasswork'), {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json', 'x-functions-key': key, 'x-itarch-teacher-secret': credentials.secret},
+    body: JSON.stringify(body),
+    cache: 'no-store'
+  });
+  const data = await response.json().catch(() => null);
+  if (!response.ok || !data) throw Error(data?.error || `HTTP ${response.status}`);
+  return data;
+}

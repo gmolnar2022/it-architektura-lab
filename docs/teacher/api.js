@@ -21,3 +21,15 @@ export async function classworkApi(body, key) {
   if (!response.ok || !data) throw Error(data?.error || `HTTP ${response.status}`);
   return data;
 }
+
+export async function semesterApi(body, key) {
+  if (!credentials) throw Error('Jelentkezz be.');
+  const response = await fetch(base.replace(/itarchTeacherProjects$/, 'itarchTeacherSemester'), {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json', 'x-functions-key': key, 'x-itarch-teacher-secret': credentials.secret},
+    body: JSON.stringify(body), cache: 'no-store'
+  });
+  const data = await response.json().catch(() => null);
+  if (!response.ok || !data) throw Error(data?.error || `HTTP ${response.status}`);
+  return data;
+}

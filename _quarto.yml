@@ -20,7 +20,7 @@ project:
     - teacher/modules/**
 
 website:
-  title: "IT Architektúra – Gyakorlati munkafüzet"
+  title: "IT Architektúra – Gyakorlatok"
   navbar:
     left:
       - href: utemterv.qmd
@@ -50,6 +50,8 @@ website:
       - href: weeks/week10/index.qmd
         text: 10. hét
       - text: Projekt
+      - href: weeks/week11/index.qmd
+        text: 11. hét
         menu:
           - text: Projektkiírás
             href: projekt-beadas/projektkiiras.pdf

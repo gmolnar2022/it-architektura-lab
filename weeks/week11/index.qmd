@@ -221,6 +221,8 @@ Rögzítsd az eredményeket. Futtasd a `sudo docker stop coffee-web coffee-db` p
 
 A hivatalos **Lab 13.1: Automating Code Deployments with a CI/CD Pipeline** (v1.0.40) útmutatóját kövesd. Az alábbi feladatok az eredmények dokumentálására szolgálnak, nem helyettesítik a hivatalos lépéseket. A laborban CodeCommit → CodePipeline → S3 telepítés történik, CloudFronton keresztüli eléréssel; külön S3 bucket tárolja a pipeline artifactjait.
 
+![A Lab 13.1 áttekintése – automatikus webtelepítés az AWS-ben](cicd-attekintes.png){width="100%"}
+
 ::: {.callout-note}
 ## Időzítés
 A 9. feladatot lehetőleg előzetesen teljesítsd. A Lab 13.1 három CloudFormation stackjének létrehozása a hivatalos leírás szerint akár 12 perc. Ha a két környezet egyidejű használata megengedett, az oktató jelzésére korábban is indítható a Lab 13.1; különben a Sandbox lezárása után indítsd. A 60 perces időkeret feszes; szükség esetén az oktató engedélyével folytasd később.

@@ -1,0 +1,472 @@
+---
+title: "11. hét – Komplex AWS-gyakorlat: konténerek és CI/CD"
+subtitle: "15 feladat · AWS Sandbox / EC2 / Docker / Redis / CodeCommit / CodePipeline"
+format:
+  html:
+    toc: true
+    theme: cosmo
+    code-copy: true
+execute:
+  enabled: false
+---
+
+::: {.callout-important}
+## Munkakörnyezet és beadás
+**Órai idő: 90 perc (Sandbox: 30 perc; Lab 13.1: 60 perc).** A Cloud Developing meghívót lehetőleg az óra előtt fogadd el. A két labor külön környezet: ne számíts a Sandboxban létrehozott erőforrásokra a Lab 13.1-ben. A saját eredményeidet dokumentáld, képernyőkép nem szükséges. Minden feladat 1 pontot ér, a bónusz feltétele legalább 12 pont határidőre. **Beadási határidő: 2026. december 10., 11:40 (magyar idő).** Jelszót, privát kulcsot, access key-t, secret key-t és session tokent soha ne adj be. Technikai akadály esetén rögzítsd a hibaüzenetet, érzékeny adatok nélkül, és jelezd az oktatónak.
+:::
+
+**Neptun-kód (kötelező, 6 karakter):** <input id="neptun" data-answer="STUDENT_ID" maxlength="6" pattern="[A-Za-z0-9]{6}" required placeholder="ABC123" />
+
+## A gyakorlat célja
+
+Az Azure-ban megismert Docker és Git eszközök alkalmazása AWS EC2-n, majd az AWS saját automatizált telepítési folyamatának megismerése. A Sandboxban a Flask alkalmazás és a Redis külön konténerben fut; a webalkalmazás Docker-hálózaton keresztül, név alapján éri el az adatbázist. Az adatbázis portját nem publikáljuk.
+
+| 9. hét – Azure | 11. hét – Sandbox | 11. hét – Lab 13.1 |
+|---|---|---|
+| Git, GitHub | Lokális Git | CodeCommit |
+| Docker, Docker Hub | Docker Engine EC2-n | Nem konténeres frontend-deployment |
+| GitHub Actions | Kézi build és futtatás | CodePipeline: Source → Deploy |
+| Azure Container Apps | EC2 (IaaS) | S3 + CloudFront |
+
+![A Sandbox kétkonténeres architektúrája](coffee-architecture.svg){width="100%"}
+
+## A. AWS Sandbox – többkonténeres webalkalmazás (30 perc)
+
+Indítsd el a korábbi AWS Academy Sandboxot. Várd meg a ready állapotot, nyisd meg az AWS Console-t, és maradj az engedélyezett régióban (a tesztben us-east-1).
+
+
+### 1. EC2 virtuális gép létrehozása
+
+**Platform:** AWS Console → EC2 → Launch instances.
+
+| Beállítás | Érték |
+|---|---|
+| Name | `itarch-coffee` |
+| AMI | Amazon Linux 2023, x86_64 |
+| Instance type | `t3.micro` |
+| Key pair | `vockey` (a Sandbox kulcspárja) |
+| VPC / subnet | Default VPC, interneteléréssel rendelkező subnet |
+| Auto-assign public IP | Enable |
+| Storage | 20 GiB gp3 |
+
+A Network settings résznél jelöld be az **Allow SSH traffic** és **Allow HTTP traffic from the internet** lehetőségeket. A gyakorlatban az egyszerűség kedvéért maradhat az Anywhere IPv4 szabály; ez csak a rövid életű, kulcsos oktatási VM-hez használható, éles környezetben szűkítsd a hozzáférést. Ne nyisd meg a 6379 vagy 5000 portot. Indítsd a gépet, várd meg a futó állapotot.
+
+<div class="lab-answer"><label for="q01result"><strong>Dokumentálandó adatok – Instance ID, instance type és saját publikus IPv4-cím.</strong></label><textarea id="q01result" data-answer="Q01_RESULT" rows="5" placeholder="Saját parancsok és tényleges eredmények..."></textarea><button type="button" class="btn btn-outline-primary btn-sm lab-check" data-check="task">Formai ellenőrzés</button><span class="lab-feedback" role="status" aria-live="polite"></span></div>
+
+
+### 2. SSH-kapcsolat
+
+**Platform:** AWS Academy / Windows PowerShell.
+
+A Sandbox felületén az **AWS Details** (vagy Details → AWS: Show) alatt töltsd le az SSH-kulcsot **Download PEM** gombbal. A tesztben a fájl neve `labuser (1).pem` volt; a saját aktuális fájlnevedet használd. A következő parancsban az IP-címet és a fájlnevet cseréld ki:
+
+```powershell
+ssh -i "$env:USERPROFILE\Downloads\labuser.pem" ec2-user@PUBLIC-IP
+```
+
+Az első kapcsolódásnál a gépazonosság ellenőrzése után fogadd el a hostkulcsot. Az EC2-n futtasd:
+
+```bash
+cat /etc/os-release
+```
+
+Permission denied esetén ellenőrizd a kulcspárt, a frissen letöltött fájl nevét és az `ec2-user` felhasználót.
+
+<div class="lab-answer"><label for="q02result"><strong>Dokumentálandó adatok – SSH-parancs (csak fájlnév/útvonal, nem a kulcs tartalma), a Linux-disztribúció neve és verziója.</strong></label><textarea id="q02result" data-answer="Q02_RESULT" rows="5" placeholder="Saját parancsok és tényleges eredmények..."></textarea><button type="button" class="btn btn-outline-primary btn-sm lab-check" data-check="task">Formai ellenőrzés</button><span class="lab-feedback" role="status" aria-live="polite"></span></div>
+
+
+### 3. Git és Docker telepítése
+
+**Platform:** EC2 Bash.
+
+```bash
+sudo dnf install -y docker git
+sudo systemctl enable --now docker
+sudo docker --version
+git --version
+sudo docker run --rm hello-world
+```
+
+A továbbiakban a Docker-parancsokat `sudo` előtaggal futtatjuk. Nem szükséges új SSH-munkamenetet nyitni a csoporttagság miatt.
+
+<div class="lab-answer"><label for="q03result"><strong>Dokumentálandó adatok – A Git és a Docker verziója, valamint a hello-world futtatás eredménye.</strong></label><textarea id="q03result" data-answer="Q03_RESULT" rows="5" placeholder="Saját parancsok és tényleges eredmények..."></textarea><button type="button" class="btn btn-outline-primary btn-sm lab-check" data-check="task">Formai ellenőrzés</button><span class="lab-feedback" role="status" aria-live="polite"></span></div>
+
+
+### 4. Projektkönyvtár, forráskód és Git
+
+**Platform:** EC2 Bash.
+
+A forráskódot készen kapod, nem kell Python-kódot írni. A fájlok: [app.py](../../files/week11/coffee-app/app.py), [requirements.txt](../../files/week11/coffee-app/requirements.txt), [dockerignore.txt](../../files/week11/coffee-app/dockerignore.txt).
+
+```bash
+mkdir -p ~/coffee-app
+cd ~/coffee-app
+BASE=https://gmolnar2022.github.io/it-architektura-lab/files/week11/coffee-app
+curl -fL "$BASE/app.py" -o app.py
+curl -fL "$BASE/requirements.txt" -o requirements.txt
+curl -fL "$BASE/dockerignore.txt" -o .dockerignore
+git init -b main
+git config user.name "IT Architecture Lab"
+git config user.email "lab@example.com"
+ls -la
+git status
+```
+
+Ha a letöltés sikertelen, a fenti linkeken keresztül töltsd le a fájlokat a saját gépedre, majd másold át őket az EC2-re SCP-vel, vagy használd az oktató által megadott forrást. A `dockerignore.txt` célneve `.dockerignore` legyen.
+
+<div class="lab-answer"><label for="q04result"><strong>Dokumentálandó adatok – A Git inicializáló parancs és az ls -la / git status releváns kimenete.</strong></label><textarea id="q04result" data-answer="Q04_RESULT" rows="5" placeholder="Saját parancsok és tényleges eredmények..."></textarea><button type="button" class="btn btn-outline-primary btn-sm lab-check" data-check="task">Formai ellenőrzés</button><span class="lab-feedback" role="status" aria-live="polite"></span></div>
+
+
+### 5. Dockerfile, Git commit és Docker-image
+
+**Platform:** EC2 Bash, `~/coffee-app`.
+
+Hozd létre a Dockerfile-t: Python 3.12 slim alap-image, `/app` munkakönyvtár, függőségek telepítése, app.py bemásolása, 5000-es port és Gunicorn indítása. A segédletben található minta alapján készítsd el.
+
+::: {.callout-note collapse="true"}
+## Dockerfile minta
+```dockerfile
+FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY app.py .
+EXPOSE 5000
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "app:app"]
+```
+A fájl létrehozásához használhatod a `nano Dockerfile` parancsot vagy a VS Code-ot.
+:::
+
+```bash
+git add .
+git commit -m "Initial Coffee Shop application"
+git log --oneline
+sudo docker build -t coffee-app:v1 .
+sudo docker images coffee-app
+```
+
+Az első build során a Docker letölti a Python alap-image-et és telepíti a Python-csomagokat.
+
+<div class="lab-answer"><label for="q05result"><strong>Dokumentálandó adatok – A Dockerfile tartalma, a git log --oneline eredménye, a build parancs és a coffee-app:v1 image ID-ja.</strong></label><textarea id="q05result" data-answer="Q05_RESULT" rows="5" placeholder="Saját parancsok és tényleges eredmények..."></textarea><button type="button" class="btn btn-outline-primary btn-sm lab-check" data-check="task">Formai ellenőrzés</button><span class="lab-feedback" role="status" aria-live="polite"></span></div>
+
+
+### 6. Docker network és volume
+
+**Platform:** EC2 Bash.
+
+```bash
+sudo docker network create coffee-net
+sudo docker volume create coffee-data
+sudo docker network ls
+sudo docker volume ls
+```
+
+A közös hálózat név szerinti kommunikációt biztosít a konténerek között. A volume az adatbázis adatait a konténer írható rétegétől elkülönítve tárolja.
+
+<div class="lab-answer"><label for="q06result"><strong>Dokumentálandó adatok – A két létrehozó parancs és a coffee-net / coffee-data megjelenése a listákban.</strong></label><textarea id="q06result" data-answer="Q06_RESULT" rows="5" placeholder="Saját parancsok és tényleges eredmények..."></textarea><button type="button" class="btn btn-outline-primary btn-sm lab-check" data-check="task">Formai ellenőrzés</button><span class="lab-feedback" role="status" aria-live="polite"></span></div>
+
+
+### 7. Redis-konténer indítása
+
+**Platform:** EC2 Bash.
+
+```bash
+sudo docker run -d \
+  --name coffee-db \
+  --network coffee-net \
+  -v coffee-data:/data \
+  redis:7-alpine \
+  redis-server --appendonly yes
+sudo docker exec coffee-db redis-cli ping
+```
+
+Elvárt ellenőrzés: `PONG`. A Redis portját nem publikáljuk, az alkalmazás a Docker-hálózaton keresztül éri el.
+
+<div class="lab-answer"><label for="q07result"><strong>Dokumentálandó adatok – A konténer indítási parancsa, a ping parancs tényleges kimenete.</strong></label><textarea id="q07result" data-answer="Q07_RESULT" rows="5" placeholder="Saját parancsok és tényleges eredmények..."></textarea><button type="button" class="btn btn-outline-primary btn-sm lab-check" data-check="task">Formai ellenőrzés</button><span class="lab-feedback" role="status" aria-live="polite"></span></div>
+
+
+### 8. Flask-konténer, webes rendelések és Redis-lekérdezés
+
+**Platform:** EC2 Bash és saját webböngésző.
+
+```bash
+sudo docker run -d \
+  --name coffee-web \
+  --network coffee-net \
+  -p 80:5000 \
+  -e REDIS_HOST=coffee-db \
+  -e APP_VERSION=1.0 \
+  coffee-app:v1
+sudo docker ps
+curl --fail http://localhost/health
+```
+
+Nyisd meg a böngészőben a saját `http://PUBLIC-IP` címedet. Adj le legalább egy espresso és egy cappuccino rendelést a webes felületen. Ellenőrizd a Redis tartalmát:
+
+```bash
+sudo docker exec coffee-db redis-cli MGET espresso cappuccino
+```
+
+A két értéknek meg kell egyeznie a weboldalon látható rendelésszámokkal. Ha a health check sikertelen, nézd meg a `sudo docker logs coffee-web` kimenetét; ha csak kívülről nem elérhető, ellenőrizd a HTTP szabályt és az IP-címet.
+
+<div class="lab-answer"><label for="q08result"><strong>Dokumentálandó adatok – Flask indítási parancs, saját webalkalmazás URL, health check eredmény, Redis-lekérdező parancs és a két tényleges rendelésszám.</strong></label><textarea id="q08result" data-answer="Q08_RESULT" rows="5" placeholder="Saját parancsok és tényleges eredmények..."></textarea><button type="button" class="btn btn-outline-primary btn-sm lab-check" data-check="task">Formai ellenőrzés</button><span class="lab-feedback" role="status" aria-live="polite"></span></div>
+
+
+::: {.callout-important}
+## A Sandbox lezárása (nem pontozott)
+Rögzítsd az eredményeket. Futtasd a `sudo docker stop coffee-web coffee-db` parancsot, majd állítsd le a saját EC2 példányodat az AWS Console-ban. Ha nincs szükség folytatásra, a saját Sandbox-labort az End Lab gombbal zárd le. Ne törölj más erőforrást. Ezután a Cloud Developing külön laborkörnyezetét használd.
+:::
+
+## B. AWS Academy Cloud Developing – Lab 13.1 (60 perc)
+
+A hivatalos **Lab 13.1: Automating Code Deployments with a CI/CD Pipeline** (v1.0.40) útmutatóját kövesd. Az alábbi feladatok az eredmények dokumentálására szolgálnak, nem helyettesítik a hivatalos lépéseket. A laborban CodeCommit → CodePipeline → S3 telepítés történik, CloudFronton keresztüli eléréssel; külön S3 bucket tárolja a pipeline artifactjait.
+
+::: {.callout-note}
+## Időzítés
+A 9. feladatot lehetőleg előzetesen teljesítsd. A Lab 13.1 három CloudFormation stackjének létrehozása a hivatalos leírás szerint akár 12 perc. Ha a két környezet egyidejű használata megengedett, az oktató jelzésére korábban is indítható a Lab 13.1; különben a Sandbox lezárása után indítsd. A 60 perces időkeret feszes; szükség esetén az oktató engedélyével folytasd később.
+:::
+
+
+### 9. Kurzusmeghívás és labor megnyitása
+
+**Platform:** AWS Academy / email.
+
+Fogadd el a Cloud Developing kurzusra kapott meghívást a meglévő AWS Academy-fiókoddal. Nyisd meg a kurzust, keresd meg a Lab 13.1-et, majd indítsd el a labort. A meghívás elfogadásához nem szükséges új fiók. Hiányzó meghívó esetén jelezd az oktatónak.
+
+<div class="lab-answer"><label for="q09result"><strong>Dokumentálandó adatok – A kurzus pontos neve és a Lab 13.1 megnyitásának eredménye.</strong></label><textarea id="q09result" data-answer="Q09_RESULT" rows="5" placeholder="Saját parancsok és tényleges eredmények..."></textarea><button type="button" class="btn btn-outline-primary btn-sm lab-check" data-check="task">Formai ellenőrzés</button><span class="lab-feedback" role="status" aria-live="polite"></span></div>
+
+
+### 10. Task 1 – Preparing the development environment
+
+A hivatalos Task 1 szerint nyisd meg az előkészített VS Code IDE-t. Ellenőrizd mindhárom CloudFormation stack `CREATE_COMPLETE` állapotát, töltsd le és csomagold ki a labor forrásfájljait, majd futtasd a hivatalos `resources/setup.sh` szkriptet. Az ott kért saját nyilvános IPv4-cím a weboldal hozzáférési szabályához kell (itt ne használd a 0.0.0.0 címet). Az e-mail címet és IDE-jelszót ne másold a munkafüzetbe. Ellenőrzés: `aws --version`, `pip3 show boto3`.
+
+<div class="lab-answer"><label for="q10result"><strong>Dokumentálandó adatok – A három stack állapota, AWS CLI és boto3 verziója, a setup eredménye.</strong></label><textarea id="q10result" data-answer="Q10_RESULT" rows="5" placeholder="Saját parancsok és tényleges eredmények..."></textarea><button type="button" class="btn btn-outline-primary btn-sm lab-check" data-check="task">Formai ellenőrzés</button><span class="lab-feedback" role="status" aria-live="polite"></span></div>
+
+
+### 11. Task 2 – Creating a CodeCommit repository
+
+Hozd létre a hivatalos feladatban előírt `front_end_website` repositoryt. Készítsd el a `test.html` fájlt, commitold a main ágra, tekintsd meg a commit részleteit és add hozzá a kért megjegyzést.
+
+<div class="lab-answer"><label for="q11result"><strong>Dokumentálandó adatok – Repository neve, első commit ID-ja, commitüzenet, megjegyzés rögzítésének eredménye.</strong></label><textarea id="q11result" data-answer="Q11_RESULT" rows="5" placeholder="Saját parancsok és tényleges eredmények..."></textarea><button type="button" class="btn btn-outline-primary btn-sm lab-check" data-check="task">Formai ellenőrzés</button><span class="lab-feedback" role="status" aria-live="polite"></span></div>
+
+
+### 12. Task 3 – Creating a pipeline to automate website updates
+
+A hivatalos útmutató alapján állítsd be a `cafe_website_front_end_pipeline.json` helyőrzőit az AWS account ID és a weboldal S3 bucket neve alapján. Hozd létre a pipeline-t az AWS CLI-vel. A két szakasz a Source (CodeCommit) és Deploy (S3); ellenőrizd a tényleges állapotot a konzolon és a CloudFront `test.html` oldalát. Figyeld meg az artifact bucket és a deployment célbucket különbségét.
+
+<div class="lab-answer"><label for="q12result"><strong>Dokumentálandó adatok – Pipeline létrehozó parancs, pipeline neve és szakaszainak állapota, a két bucket neve, a saját test.html URL.</strong></label><textarea id="q12result" data-answer="Q12_RESULT" rows="5" placeholder="Saját parancsok és tényleges eredmények..."></textarea><button type="button" class="btn btn-outline-primary btn-sm lab-check" data-check="task">Formai ellenőrzés</button><span class="lab-feedback" role="status" aria-live="polite"></span></div>
+
+
+### 13. Task 4 – Cloning a repository in VS Code IDE
+
+A CodeCommit felületén másold ki a **Clone HTTPS (GRC)** címet, majd klónozd a repositoryt a VS Code IDE-be. A hivatalos útmutató helyenként SSH-nak nevezi ezt, de az ott szereplő `codecommit::us-east-1://front_end_website` a Git remote-codecommit (GRC) formátuma. Használd a ténylegesen megjelenő címet. Ellenőrizd a `test.html` fájl jelenlétét.
+
+<div class="lab-answer"><label for="q13result"><strong>Dokumentálandó adatok – A tényleges git clone parancs és a lokális repository / test.html meglétének igazolása (pl. ls kimenet).</strong></label><textarea id="q13result" data-answer="Q13_RESULT" rows="5" placeholder="Saját parancsok és tényleges eredmények..."></textarea><button type="button" class="btn btn-outline-primary btn-sm lab-check" data-check="task">Formai ellenőrzés</button><span class="lab-feedback" role="status" aria-live="polite"></span></div>
+
+
+### 14. Task 5 – Exploring the Git integration with the VS Code IDE
+
+Módosítsd a `test.html` title elemét a hivatalos leírás szerint. A VS Code Source Control felületén commitold és pushold a módosítást. Ellenőrizd a CodeCommit legfrissebb commitját és a pipeline sikeres futását. Frissítsd a tesztoldalt, és figyeld meg a böngészőfül címét.
+
+<div class="lab-answer"><label for="q14result"><strong>Dokumentálandó adatok – A módosítás commit ID-ja, commitüzenete, pipeline eredménye és a böngészőfül tényleges új címe.</strong></label><textarea id="q14result" data-answer="Q14_RESULT" rows="5" placeholder="Saját parancsok és tényleges eredmények..."></textarea><button type="button" class="btn btn-outline-primary btn-sm lab-check" data-check="task">Formai ellenőrzés</button><span class="lab-feedback" role="status" aria-live="polite"></span></div>
+
+
+### 15. Task 6 – Pushing the café website code to CodeCommit
+
+A hivatalos Task 6 szerint távolítsd el a helyi repository tesztfájlját, másold be a café frontend forrásfájljait, commitold és pushold őket. A telepítés után nyisd meg a CloudFront weboldal gyökércímét. A böngésző Developer Tools → Network → `pastries.js` → Headers alatt ellenőrizd a Cache-Control válaszfejlécet. A feladatban várt érték `max-age=14`; ha eltér, ellenőrizd a pipeline állapotát és frissítsd az oldalt.
+
+<div class="lab-answer"><label for="q15result"><strong>Dokumentálandó adatok – A saját CloudFront weboldal URL-je, az utolsó commit ID-ja és a pastries.js tényleges Cache-Control fejléce.</strong></label><textarea id="q15result" data-answer="Q15_RESULT" rows="5" placeholder="Saját parancsok és tényleges eredmények..."></textarea><button type="button" class="btn btn-outline-primary btn-sm lab-check" data-check="task">Formai ellenőrzés</button><span class="lab-feedback" role="status" aria-live="polite"></span></div>
+
+
+::: {.callout-important}
+## A Lab 13.1 lezárása (nem külön pontozott)
+A hivatalos laborban válaszd a Submit → Yes lehetőséget, ellenőrizd a Grades / Submission Report eredményét, majd zárd le a labort az End Lab gombbal, ha befejezted. A munkafüzetet külön is add be az alábbi gombbal. A hivatalos labor beadása nem helyettesíti a munkafüzet beadását.
+:::
+
+Az AWS Academy feladatok forrása: Lab 13.1: Automating Code Deployments with a CI/CD Pipeline, v1.0.40 (AWS Academy, 2024). A Sandbox-rész önálló, egyszerűsített gyakorlat a Lab 8.1 tanulási céljainak mintájára.
+
+```{=html}
+<style>
+.lab-answer {display:flex;flex-direction:column;gap:.45rem;margin:1rem 0 1.5rem}
+.lab-answer input,.lab-answer textarea {width:100%;max-width:100%;padding:.65rem;border:1px solid #9ca3af;border-radius:5px;font:inherit}
+.lab-answer textarea {min-height:6rem;resize:vertical}
+.lab-answer button {align-self:flex-start}
+.lab-feedback.ok {color:#176b36}.lab-feedback.warn {color:#a45c00}
+</style>
+```
+
+## Mentés és beadás
+
+A válaszok automatikusan mentődnek ebben a böngészőben. A Beadás gomb a közös szerveres beadó végpontot használja. A beadás előtt ellenőrizd a Neptun-kódot és a kitöltött mezőket. A formai ellenőrzés nem helyettesíti a parancsok tényleges futtatását.
+
+<div class="actions">
+<button id="submit-button" type="button" onclick="openSubmissionSummary()">📤 Beadás</button>
+<button type="button" onclick="exportSubmissionJson()">💾 JSON export</button>
+<button type="button" onclick="clearAnswers()">Helyi adatok törlése</button>
+<span id="save-status" role="status"></span>
+</div>
+<p id="submission-deadline-note"><strong>Beadási határidő:</strong> 2026. december 10., 11:40 (magyar idő).</p>
+<div id="submission-summary" class="submission-summary" hidden>
+<h3>Beadás előtti összesítés</h3>
+<div id="submission-summary-body"></div>
+<div class="actions"><button type="button" onclick="closeSubmissionSummary()">Vissza a javításhoz</button><button id="confirm-submit-button" type="button" onclick="confirmSubmission()">Beadás megerősítése</button></div>
+</div>
+<div id="submission-result" role="status" aria-live="polite"></div>
+
+::: {.callout-note title="Aktivitási adatok"}
+Az időmérés és az eseménykövetés a projekt `config/setup.js` fájljából konfigurálható. Az SSH-terminálban végzett munka nem feltétlenül számít böngészőbeli aktív időnek.
+:::
+<div id="tracking-panel" class="submission-summary">
+<strong>Aktivitás ezen a gépen</strong>
+<p>Időmérés: <span id="tracking-time-status">–</span> · Eseménykövetés: <span id="tracking-event-status">–</span></p>
+<p>Becsült aktív idő: <span id="activity-active-time">0:00</span> · Szerkesztések: <span id="activity-edit-count">0</span></p>
+<p>Első megnyitás: <span id="activity-started">–</span> · Utolsó aktivitás: <span id="activity-last">–</span></p>
+</div>
+
+<style>
+.actions {display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;margin:1rem 0}
+.actions button {padding:.55rem .9rem;border:1px solid #77808a;border-radius:6px;background:#fff;cursor:pointer}
+.actions button:disabled {opacity:.5;cursor:not-allowed}
+.submission-summary {border:1px solid #c8d0d8;border-radius:9px;padding:1rem;margin:1rem 0;background:#fafbfc}
+.submission-summary[hidden] {display:none}
+#submission-result {margin:1rem 0}
+</style>
+<script src="../../config/setup.js"></script>
+<script>
+(function(){
+  const patterns={
+    task:/[\s\S]{12,}/,
+    ssh:/\b(ssh|whoami|hostname|pwd)\b/i, csv:/[;]|\b(cut|awk|grep|tail)\b/i,
+    bash:/\b(while|for|read|mkdir|cp|bash|chmod|jed)\b/i,
+    diff:/\bdiff\b|---|\+\+\+/i,
+    git:/\bgit\s+(init|status|add|commit|log|diff|branch|switch|merge|remote|push|fetch|pull|config)\b/i,
+    github:/github\.com|gh auth|https/i,
+    vscode:/Source Control|Remote.SSH|VS Code|stage|commit|sync/i
+  };
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('.lab-check'); if(!b)return;
+    const wrap=b.closest('.lab-answer'), field=wrap?.querySelector('input,textarea');
+    const feedback=wrap?.querySelector('.lab-feedback'); if(!field||!feedback)return;
+    const v=field.value.trim(),type=b.dataset.check,p=patterns[type]||/\S{12}/;
+    const ok=type==='sha'?/^[0-9a-fA-F]{7,12}$/.test(v):type==='repo-url'?/^https:\/\/github\.com\/[A-Za-z0-9-]+\/[A-Za-z0-9._-]+\/?$/.test(v):v.length>=8&&p.test(v);
+    feedback.textContent=ok?'A válasz formátuma megfelelőnek tűnik. A tényleges végrehajtást ez nem igazolja.':(type==='sha'?'Adj meg 7–12 hexadecimális karaktert.':type==='repo-url'?'Adj meg teljes GitHub-repository URL-t.':'Egészítsd ki a feladatban kért parancsokkal és kimenetekkel.');
+    feedback.className='lab-feedback '+(ok?'ok':'warn');
+  });
+})();
+</script>
+```
+
+<script>
+(() => {
+  'use strict';
+  const CONFIG = Object.assign({timeTracking:false,eventTracking:false,showTrackingPanel:false},window.ITARCH_SETUP||{});
+  const STORAGE_KEY = 'itarch_week11_answers_2026';
+  const STARTERS = {};
+
+  // Beadási határidő: 2026. december 10. 11:40, Europe/Budapest (CET, UTC+01:00).
+  const SUBMISSION_DEADLINE_ISO = '2026-12-10T11:40:00+01:00';
+  const ENDPOINT = 'https://itarch-backend-fpdsf6brfpanf5d8.northeurope-01.azurewebsites.net/api/submit';
+  const $ = id => document.getElementById(id);
+  const fields = () => [...document.querySelectorAll('[data-answer]')];
+  const studentId = () => ($('neptun')?.value||'').trim().toUpperCase();
+  const validId = () => /^[A-Z0-9]{6}$/.test(studentId());
+  const nowIso = () => new Date().toISOString();
+  const deadline = SUBMISSION_DEADLINE_ISO ? new Date(SUBMISSION_DEADLINE_ISO) : null;
+  const closed = () => deadline && !isNaN(deadline.getTime()) && Date.now() > deadline.getTime();
+  const started = nowIso();
+  let activity = {started_at:started,last_activity_at:started,active_seconds_estimate:0,edit_count:0,events:[]};
+  let lastInteraction = Date.now();
+  const esc = v => String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const logEvent = (type, field) => {if(CONFIG.eventTracking) activity.events.push({type,at:nowIso(),...(field?{field}: {})});};
+  const answers = () => Object.fromEntries(fields().filter(f=>f.dataset.answer!=='STUDENT_ID').map(f=>[f.dataset.answer,f.value]));
+  const save = (message=false) => {
+    activity.last_activity_at=nowIso();
+    try {localStorage.setItem(STORAGE_KEY,JSON.stringify({student_id:studentId(),answers:answers(),activity}));
+      if(message) $('save-status').textContent='✓ Helyi mentés kész';
+    } catch(e) {if(message) $('save-status').textContent='⚠ Helyi mentés nem érhető el';}
+  };
+  const load = () => {
+    try {const stored=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null'); if(!stored)return;
+      if(stored.student_id) $('neptun').value=stored.student_id;
+      fields().forEach(f=>{if(f.dataset.answer!=='STUDENT_ID' && Object.hasOwn(stored.answers||{},f.dataset.answer) && String(stored.answers[f.dataset.answer]??'').trim())f.value=stored.answers[f.dataset.answer]});
+      if(stored.activity)activity=Object.assign(activity,stored.activity);
+    }catch(e){}
+  };
+  const renderActivity = () => {
+    $('tracking-panel').hidden=!CONFIG.showTrackingPanel;
+    $('tracking-time-status').textContent=CONFIG.timeTracking?'bekapcsolva':'kikapcsolva';
+    $('tracking-event-status').textContent=CONFIG.eventTracking?'bekapcsolva':'kikapcsolva';
+    const sec=activity.active_seconds_estimate||0;
+    $('activity-active-time').textContent=`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;
+    $('activity-edit-count').textContent=activity.edit_count||0;
+    $('activity-started').textContent=activity.started_at||'–';
+    $('activity-last').textContent=activity.last_activity_at||'–';
+  };
+  const refreshDeadline = () => {
+    const isClosed=closed();
+    $('submit-button').hidden=!!isClosed;
+    if($('confirm-submit-button'))$('confirm-submit-button').disabled=!!isClosed||!validId();
+    $('submission-deadline-note').textContent=deadline && !isNaN(deadline.getTime())
+      ? `Beadási határidő: ${deadline.toLocaleString('hu-HU',{timeZone:'Europe/Budapest'})} (magyar idő)${isClosed?' – lejárt':''}`
+      : 'Beadási határidő: még nincs beállítva a munkafüzetben.';
+  };
+  const payload = () => ({schema_version:1,course:'ITARCH',week:11,student_id:studentId(),submitted_at:nowIso(),answers:answers(),checks:{},activity_summary:activity});
+  window.openSubmissionSummary = () => {
+    refreshDeadline();if(closed())return;
+    const fs=fields().filter(f=>f.dataset.answer!=='STUDENT_ID');
+    const missing=fs.filter(f=>!f.value.trim() || (Object.hasOwn(STARTERS,f.dataset.answer) && f.value.trim()===STARTERS[f.dataset.answer].trim()));
+    const groups=[...new Set(missing.map(f=>(f.dataset.answer.match(/^Q(\d\d)/)||[])[1]).filter(Boolean))];
+    const complete=fs.length-missing.length;
+    $('submission-summary-body').innerHTML=`<p><strong>Neptun:</strong> ${esc(studentId()||'nincs megadva')} ${validId()?'✓':'⚠ 6 betű/szám szükséges'}</p>
+      <p><strong>Kitöltött mezők:</strong> ${complete}/${fs.length} (${Math.round(100*complete/Math.max(1,fs.length))}%)</p>
+      <p><strong>Hiányos feladatok:</strong> ${groups.length?groups.map(x=>Number(x)).join(', '):'nincs'}</p>
+      ${missing.length?`<p>Összesen ${missing.length} mező üres. A beadás ettől még lehetséges, de ellenőrizd a válaszokat.</p>`:''}
+      <p>A szintaktikai ellenőrző gombok használata nem kötelező. Biztosan beadod?</p>`;
+    $('submission-summary').hidden=false;
+    $('submission-summary').scrollIntoView({behavior:'smooth',block:'start'});
+    logEvent('submission_summary_opened');save();refreshDeadline();
+  };
+  window.closeSubmissionSummary=()=>{$('submission-summary').hidden=true;};
+  const download = data => {
+    const file=`ITARCH_week11_${data.student_id}_${data.submitted_at.replace(/[:.]/g,'-')}.json`;
+    const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'});
+    const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=file;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
+  window.exportSubmissionJson=()=>{if(!validId()){$('submission-result').textContent='⚠ A JSON exporthoz 6 karakteres Neptun-kód szükséges.';return;}logEvent('submission_json_exported');save();download(payload());};
+  window.confirmSubmission=async()=>{
+    if(closed()){$('submission-result').textContent='⚠ A beadási határidő lejárt.';refreshDeadline();return;}
+    if(!validId()){$('submission-result').textContent='⚠ Adj meg érvényes, 6 karakteres Neptun-kódot.';return;}
+    const btn=$('confirm-submit-button');btn.disabled=true;
+    $('submission-result').textContent='Beadás folyamatban…';
+    try {
+      const response=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload())});
+      const result=await response.json().catch(()=>null);
+      if(!response.ok||!result||result.success!==true)throw new Error(`HTTP ${response.status}`);
+      logEvent('submission_succeeded');save();$('submission-summary').hidden=true;
+      $('submission-result').textContent=`✓ Beadás sikeres. Azonosító: ${result.submission_id||'–'}`;
+    }catch(e){logEvent('submission_failed');save();$('submission-result').textContent='⚠ A szerveres beadás nem sikerült. A helyi mentés megmaradt; próbáld újra, vagy készíts JSON exportot.';}
+    finally {btn.disabled=false;refreshDeadline();}
+  };
+  window.clearAnswers=()=>{
+    if(!confirm('Biztosan törlöd az összes helyben mentett választ és aktivitási adatot?'))return;
+    fields().forEach(f=>f.value=f.dataset.answer==='STUDENT_ID'?'':(STARTERS[f.dataset.answer]||f.defaultValue||''));
+    try{localStorage.removeItem(STORAGE_KEY)}catch(e){}
+    activity={started_at:nowIso(),last_activity_at:nowIso(),active_seconds_estimate:0,edit_count:0,events:[]};
+    $('submission-summary').hidden=true;$('submission-result').textContent='';$('save-status').textContent='Helyi adatok törölve.';renderActivity();
+  };
+  document.addEventListener('DOMContentLoaded',()=>{
+    fields().forEach(f=>{if(Object.hasOwn(STARTERS,f.dataset.answer))f.value=STARTERS[f.dataset.answer];});
+    load();refreshDeadline();renderActivity();
+    fields().forEach(f=>{f.addEventListener('input',()=>{
+      if(f.dataset.answer==='STUDENT_ID')f.value=f.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
+      activity.edit_count++;lastInteraction=Date.now();logEvent('answer_edited',f.dataset.answer);save();renderActivity();
+    });f.addEventListener('change',()=>save());});
+    document.addEventListener('keydown',()=>lastInteraction=Date.now());
+    document.addEventListener('mousemove',()=>lastInteraction=Date.now(),{passive:true});
+    document.addEventListener('visibilitychange',()=>save());
+    window.addEventListener('beforeunload',()=>save());
+    setInterval(()=>{if(CONFIG.timeTracking&&!document.hidden&&Date.now()-lastInteraction<120000){activity.active_seconds_estimate++;if(activity.active_seconds_estimate%10===0)save();renderActivity();}},1000);
+    setInterval(refreshDeadline,30000);
+  });
+})();
+</script>

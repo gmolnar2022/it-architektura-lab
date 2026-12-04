@@ -196,8 +196,8 @@ ul.task-list li input[type="checkbox"] {
 .exam-samples{--ex-border:#cbd5e1;--ex-bg:#f5f8fc;--ex-text:#1e293b;--ex-blue:#145e9a;max-width:100%;font-family:system-ui,sans-serif;color:var(--ex-text)}
 .exam-samples *{box-sizing:border-box}.ex-note,.ex-card,.ex-bar{border:1px solid var(--ex-border);border-radius:8px;padding:1rem;margin:1rem 0;background:white}.ex-note{background:#eff6fc}.ex-bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;box-shadow:0 2px 6px #0001}.ex-bar strong{margin-right:auto}.ex-btn{font:inherit;border:1px solid #145e9a;border-radius:6px;padding:.45rem .8rem;background:#fff;color:#145e9a;cursor:pointer}.ex-btn.primary{background:#145e9a;color:white}.ex-btn:disabled{opacity:.5;cursor:default}.ex-card h3{margin:0 0 .5rem;font-size:1.12rem}.ex-platform{font-size:.88rem;color:#475569}.ex-points{float:right;color:#145e9a;font-weight:600}.ex-prompt{white-space:pre-wrap;margin:.8rem 0;overflow-wrap:anywhere}.ex-hint{background:#f1f5f9;padding:.6rem;border-radius:4px;font-size:.92rem;margin:.5rem 0}.ex-answer{display:block;width:100%;font: .92rem/1.5 Consolas,monospace;min-height:5.5rem;resize:vertical;border:1px solid #94a3b8;border-radius:5px;padding:.65rem;background:white;color:#111827}.ex-flow{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.9rem 0}.ex-flow div{flex:1 1 125px;min-height:68px;display:grid;place-items:center;text-align:center;background:#e8f1fa;border:1px solid #aac2d9;border-radius:6px;font-size:.9rem;padding:.5rem}.ex-flow span{font-size:1.25rem;color:#145e9a}.ex-table{width:100%;border-collapse:collapse;font-size:.92rem}.ex-table th,.ex-table td{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #dbe3eb;overflow-wrap:anywhere}.ex-table th{width:32%;background:#f1f5f9}.ex-code{white-space:pre-wrap;overflow-wrap:anywhere;margin:.3rem 0;font: .9rem/1.45 Consolas,monospace;background:#f1f5f9;color:#111827;padding:.5rem;border-radius:4px}.ex-section{margin:1rem 0}.ex-sheet{max-height:45vh;overflow:auto;padding:.6rem}.ex-sheet h4{font-size:1rem;margin:1rem 0 .2rem}.ex-sheet table th{width:55%;font-weight:400}.ex-sheet table th code{white-space:pre-wrap;color:#123e65}details summary{cursor:pointer;font-weight:600} .ex-nav{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0}.ex-nav a{color:#145e9a}.ex-status{font-size:.85rem;color:#475569}.ex-hidden,[hidden]{display:none!important}.ex-timer{font-variant-numeric:tabular-nums;font-weight:700;color:#145e9a} .exam-samples a{color:#145e9a}.ex-card:focus-within{border-color:#145e9a} @media(max-width:600px){.ex-flow span{display:none}.ex-bar{position:static}.ex-flow div{min-height:48px}.ex-points{float:none;display:block}} @media print{.ex-bar,.ex-btn,.ex-nav,.ex-sheet{display:none!important}.ex-card{break-inside:avoid}.ex-answer{height:60px}.ex-flow span{display:none}}
 
-</style>
-<div class="exam-samples"><p>Szintaktikai emlékeztető a mintafeladatokhoz. A nagybetűs helyőrzőket a konkrét feladat adataival helyettesítsd; a szögletes zárójel opcionális részt jelöl, nem kell begépelni.</p><h4 class="anchored">Azure PowerShell</h4>
+
+.ex-solution{border-left:3px solid #145e9a;background:#f3f7fb;padding:.8rem;margin-top:.7rem;border-radius:4px}.ex-solution pre{white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}.ex-actions{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-top:.65rem}.ex-result{font-size:.9rem;color:#475569}.ex-score{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.75rem}.ex-score div{background:#f1f5f9;padding:.75rem;border-radius:6px}.ex-score strong{display:block;font-size:1.35rem}.ex-task-label{display:block;margin:.5rem 0 .25rem;font-size:.85rem}.ex-card button:focus-visible{outline:2px solid #145e9a;outline-offset:3px}.ex-nav{margin:0}.ex-bar{top:0}.ex-solution p{margin:.5rem 0}.ex-status{min-height:1.3em}</style><div class="exam-samples"><p>Szintaktikai emlékeztető. A nagybetűs helyőrzőket a konkrét feladat adataival helyettesítsd; a szögletes zárójel opcionális részt jelöl, nem kell begépelni.</p><div class="ex-sheet" style="max-height:none"><h4 class="anchored">Azure PowerShell</h4>
 <table class="ex-table caption-top table">
 <tbody>
 <tr class="odd">
@@ -209,11 +209,11 @@ ul.task-list li input[type="checkbox"] {
 <td>VM-erőforrás / állapot</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th"><code>Get-AzResourceGroup</code></th>
+<th data-quarto-table-cell-role="th"><code>Get-AzResourceGroup [-Name RG]</code></th>
 <td>Erőforráscsoportok</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th"><code>Get-AzVM | Select-Object Name, Location</code></th>
+<th data-quarto-table-cell-role="th"><code>... | Select-Object MEZŐ1, MEZŐ2</code></th>
 <td>Objektumtulajdonságok kiválasztása</td>
 </tr>
 </tbody>
@@ -248,6 +248,10 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <th data-quarto-table-cell-role="th"><code>Test-NetConnection CÍM -Port PORT</code></th>
 <td>TCP-elérhetőség; TcpTestSucceeded</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>New-Item -ItemType Directory -Path MAPPA; Set-Location MAPPA</code></th>
+<td>Mappa létrehozása, belépés; mkdir és cd aliasok</td>
 </tr>
 </tbody>
 </table>
@@ -400,7 +404,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-</div>
+</div></div>
 
 
 

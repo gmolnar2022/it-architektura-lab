@@ -51,14 +51,21 @@ website:
         text: 10. hét
       - href: weeks/week11/index.qmd
         text: 11. hét
-      - text: Projekt
-      - href: weeks/week12/ai-free-mintak.qmd
-        text: Félévzáró – AI-free minták      
-        menu:
-          - text: Projektkiírás
-            href: projekt-beadas/projektkiiras.pdf
-          - text: Projekt beadása
-            href: projekt-beadas/index.qmd
+      - section: "12. hét"
+        contents:
+          - href: weeks/week12/index.qmd
+            text: Áttekintés
+
+          - section: "Félévzáró ZH – mintafeladatok"
+            contents:
+              - section: "AI-free"
+                contents:
+                  - href: weeks/week12/ai-free-mintak.qmd
+                    text: Mintafeladatsorok
+                  - href: weeks/week12/ai-free-cheat-sheet.qmd
+                    text: Cheat sheet
+      - href: projekt-beadas/index.qmd
+        text: Projekt beadás       
 
 format:
   html:

@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Házi feladat 01 – Generatív AI és Microsoft Foundry – IT Architektúra – Gyakorlatok</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-2c169b83e1fc2996b25bcc8774810429.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">IT Architektúra – Gyakorlatok</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../utemterv.html"> 
+<span class="menu-text">Ütemterv</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Kezdőlap</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../weeks/week01/index.html"> 
+<span class="menu-text">1. hét</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../weeks/week02/index.html"> 
+<span class="menu-text">2. hét</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../weeks/week03/index.html"> 
+<span class="menu-text">3. hét</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../weeks/week04/index.html"> 
+<span class="menu-text">4. hét</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../weeks/week05/index.html"> 
+<span class="menu-text">5. hét</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../weeks/week06/index.html"> 
+<span class="menu-text">6. hét</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../hf01/index.html" aria-current="page"> 
+<span class="menu-text">HF01</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../weeks/week07/index.html"> 
+<span class="menu-text">7. hét</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../weeks/week08/index.html"> 
+<span class="menu-text">8. hét</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../weeks/week09/index.html"> 
+<span class="menu-text">9. hét</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../weeks/week10/index.html"> 
+<span class="menu-text">10. hét</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../weeks/week11/index.html"> 
+<span class="menu-text">11. hét</span></a>
+  </li>  
+  <li class="nav-item">
+    <span class="nav-link">
+<span class="menu-text">Projekt</span>
+    </span>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../weeks/week12/ai-free-mintak.html"> 
+<span class="menu-text">Félévzáró – AI-free minták</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#a-feladat-célja-és-forrása" id="toc-a-feladat-célja-és-forrása" class="nav-link active" data-scroll-target="#a-feladat-célja-és-forrása">A feladat célja és forrása</a></li>
+  <li><a href="#feladat-foundry-projekt-létrehozása-8-perc" id="toc-feladat-foundry-projekt-létrehozása-8-perc" class="nav-link" data-scroll-target="#feladat-foundry-projekt-létrehozása-8-perc">1. feladat – Foundry-projekt létrehozása (8 perc)</a></li>
+  <li><a href="#feladat-gpt-5-mini-modell-telepítése-7-perc" id="toc-feladat-gpt-5-mini-modell-telepítése-7-perc" class="nav-link" data-scroll-target="#feladat-gpt-5-mini-modell-telepítése-7-perc">2. feladat – GPT-5 Mini modell telepítése (7 perc)</a></li>
+  <li><a href="#feladat-saját-asszisztens-a-playgroundban-10-perc" id="toc-feladat-saját-asszisztens-a-playgroundban-10-perc" class="nav-link" data-scroll-target="#feladat-saját-asszisztens-a-playgroundban-10-perc">3. feladat – Saját asszisztens a Playgroundban (10 perc)</a></li>
+  <li><a href="#feladat-határok-tesztelése-és-a-playground-visszaállítása-5-perc" id="toc-feladat-határok-tesztelése-és-a-playground-visszaállítása-5-perc" class="nav-link" data-scroll-target="#feladat-határok-tesztelése-és-a-playground-visszaállítása-5-perc">4. feladat – Határok tesztelése és a Playground visszaállítása (5 perc)</a></li>
+  <li><a href="#feladat-saját-foundry-agent-létrehozása-10-perc" id="toc-feladat-saját-foundry-agent-létrehozása-10-perc" class="nav-link" data-scroll-target="#feladat-saját-foundry-agent-létrehozása-10-perc">5. feladat – Saját Foundry-agent létrehozása (10 perc)</a></li>
+  <li><a href="#feladat-azure-kredit-és-erőforrások-ellenőrzése-4-perc" id="toc-feladat-azure-kredit-és-erőforrások-ellenőrzése-4-perc" class="nav-link" data-scroll-target="#feladat-azure-kredit-és-erőforrások-ellenőrzése-4-perc">6. feladat – Azure-kredit és erőforrások ellenőrzése (4 perc)</a></li>
+  <li><a href="#feladat-computing-history-szöveg-és-képfelismerés-15-perc" id="toc-feladat-computing-history-szöveg-és-képfelismerés-15-perc" class="nav-link" data-scroll-target="#feladat-computing-history-szöveg-és-képfelismerés-15-perc">7. feladat – Computing History: szöveg és képfelismerés (15 perc)</a>
+  <ul class="collapse">
+  <li><a href="#kapcsolódási-adatok-előkészítése" id="toc-kapcsolódási-adatok-előkészítése" class="nav-link" data-scroll-target="#kapcsolódási-adatok-előkészítése">7.1. Kapcsolódási adatok előkészítése</a></li>
+  <li><a href="#a-webalkalmazás-csatlakoztatása" id="toc-a-webalkalmazás-csatlakoztatása" class="nav-link" data-scroll-target="#a-webalkalmazás-csatlakoztatása">7.2. A webalkalmazás csatlakoztatása</a></li>
+  <li><a href="#témaköri-korlátok-kipróbálása" id="toc-témaköri-korlátok-kipróbálása" class="nav-link" data-scroll-target="#témaköri-korlátok-kipróbálása">7.3. Témaköri korlátok kipróbálása</a></li>
+  <li><a href="#szövegelemzés" id="toc-szövegelemzés" class="nav-link" data-scroll-target="#szövegelemzés">7.4. Szövegelemzés</a></li>
+  <li><a href="#képfelismerés" id="toc-képfelismerés" class="nav-link" data-scroll-target="#képfelismerés">7.5. Képfelismerés</a></li>
+  <li><a href="#választható-kiegészítés-áramköri-lapok" id="toc-választható-kiegészítés-áramköri-lapok" class="nav-link" data-scroll-target="#választható-kiegészítés-áramköri-lapok">7.6. Választható kiegészítés – áramköri lapok</a></li>
+  <li><a href="#kötelező-lezárás-azure-erőforrások-takarítása" id="toc-kötelező-lezárás-azure-erőforrások-takarítása" class="nav-link" data-scroll-target="#kötelező-lezárás-azure-erőforrások-takarítása">7.7. Kötelező lezárás – Azure-erőforrások takarítása</a></li>
+  </ul></li>
+  <li><a href="#mentés-és-beadás" id="toc-mentés-és-beadás" class="nav-link" data-scroll-target="#mentés-és-beadás">Mentés és beadás</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Házi feladat 01 – Generatív AI és Microsoft Foundry</h1>
+<p class="subtitle lead">IT-architektúra · önálló otthoni feladat · kb. 45–60 perc</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Beadási határidő
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>2026. november 6. (péntek), 11:40 – magyar idő szerint.</strong> A beadás a munkafüzet alján található <strong>Beadás</strong> gombbal történik, az Azure Blob Storage <code>submissions/hf01/</code> útvonalára. A sikeres szerveres beadást azonosító igazolja vissza.</p>
+</div>
+</div>
+<p><strong>Neptun-kód (kötelező, 6 karakter):</strong> <input id="neptun" data-answer="STUDENT_ID" maxlength="6" pattern="[A-Za-z0-9]{6}" required="" placeholder="ABC123"></p>
+<section id="a-feladat-célja-és-forrása" class="level2">
+<h2 class="anchored" data-anchor-id="a-feladat-célja-és-forrása">A feladat célja és forrása</h2>
+<p>A házi feladatban egy Azure-ban elérhető generatív AI-modellt próbálsz ki, rövid időre saját szakterületi asszisztenssé alakítod a Playground <em>Instructions</em> mezőjével, majd folytatod a Microsoft eredeti mintagyakorlatát.</p>
+<p><strong>Részletes eredeti útmutató:</strong> <a href="https://microsoftlearning.github.io/mslearn-ai-fundamentals/Instructions/Exercises/00-explore-foundry.html">Explore Microsoft Foundry – Microsoft Learning</a>. Ha a portál menüpontjai eltérnek az alábbi leírástól, használd a Microsoft útmutatóját is. A Foundry felülete és az elérhető modellek idővel változhatnak.</p>
+<p><strong>Szükséges:</strong> Azure for Students előfizetés, böngésző, Microsoft Foundry hozzáférés. A <strong>GPT-5 Mini nem ingyenes modell</strong>, de rövid, néhány kérdésből álló kipróbálása általában csak kevés Azure-kreditet fogyaszt. A modell telepítése önmagában nem feltétlenül jár költséggel; a modellhívások (a kérések és válaszok feldolgozása) viszont Azure-kreditbe kerülhetnek. Ezért csak a feladatban szükséges számú tesztet végezd el. Az Azure for Students kreditkeretének fogyását érdemes ellenőrizni. <strong>Ne másolj be jelszót, API-kulcsot, hozzáférési tokent, személyes vagy bizalmas adatot</strong> sem a Playgroundba, sem ebbe a munkafüzetbe.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Munkamódszer
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A feladatok végén töltsd ki a válaszmezőket. A válaszok ebben a böngészőben automatikusan mentődnek. A feladatokban egy külön Foundry-agentet is kipróbálsz, és a Computing History alkalmazás saját képfeltöltőjét használod; a Quarto-felületre nem kell fájlt feltölteni.</p>
+</div>
+</div>
+</section>
+<section id="feladat-foundry-projekt-létrehozása-8-perc" class="level2">
+<h2 class="anchored" data-anchor-id="feladat-foundry-projekt-létrehozása-8-perc">1. feladat – Foundry-projekt létrehozása (8 perc)</h2>
+<ol type="1">
+<li>Nyisd meg a <a href="https://ai.azure.com/">Microsoft Foundry portált</a>, és jelentkezz be az egyetemi vagy az Azure for Students előfizetésedhez kapcsolódó fiókoddal.</li>
+<li>Válaszd ki az <strong>Azure for Students</strong> előfizetést, majd az eredeti Microsoft-útmutató <em>Create a project</em> lépései szerint hozz létre egy projektet.</li>
+<li>Adj a projektnek felismerhető, saját nevet (például <code>itarch-hf01-...</code>). Ha régiót kell választanod, olyat használj, ahol a feladat modellje elérhető.</li>
+<li>Nyisd meg a létrejött projektet.</li>
+</ol>
+<div class="lab-answer">
+<label><strong>Projekt neve:</strong></label><input data-answer="Q01_PROJECT" placeholder="Saját Foundry-projekt neve">
+</div>
+<div class="lab-answer">
+<label><strong>Azure-régió:</strong></label><input data-answer="Q01_REGION" placeholder="Például: swedencentral">
+</div>
+<div class="lab-answer">
+<label><strong>Erőforráscsoport neve:</strong></label><input data-answer="Q01_RG" placeholder="Például: rg-itarch-hf01">
+</div>
+<p><strong>Fontos:</strong> lehetőleg kizárólag ehhez a házi feladathoz tartozó erőforráscsoportot használj. Ha a projekt egy már meglévő, más célra is használt erőforráscsoportba kerül, azt a feladat végén <strong>nem szabad teljes egészében törölni</strong>.</p>
+<p><strong>Elfogadási feltétel:</strong> létrehozott és megnyitott Foundry-projekt, projekt-, erőforráscsoport-név és régió dokumentálása.</p>
+</section>
+<section id="feladat-gpt-5-mini-modell-telepítése-7-perc" class="level2">
+<h2 class="anchored" data-anchor-id="feladat-gpt-5-mini-modell-telepítése-7-perc">2. feladat – GPT-5 Mini modell telepítése (7 perc)</h2>
+<ol type="1">
+<li>A projekt modellkatalógusában vagy a <em>Models + endpoints</em> felületen keresd meg a Microsoft útmutatójában használt <strong>GPT-5 Mini</strong> modellt. <strong>Ezt használd a házi feladathoz</strong>; nem szükséges ingyenes alternatívát keresned.</li>
+<li>Kövesd a Microsoft-leírás modelltelepítési lépéseit. Jegyezd fel a <strong>deployment nevét</strong> (nem feltétlenül egyezik a modell nevével).</li>
+<li>Nyisd meg a telepített modell <strong>Playground</strong> felületét, és küldj egy rövid tesztkérdést. Kerüld a feleslegesen hosszú beszélgetéseket és a további, költséges szolgáltatások létrehozását.</li>
+<li>Ha a GPT-5 Mini vagy a telepítési régió nem érhető el az előfizetésedben, jegyezd fel a pontos akadályt. <strong>Ne hozz létre további, jelentős Azure-kreditet fogyasztó infrastruktúrát.</strong> Más modellt csak akkor válassz, ha azt az oktató vagy a Microsoft eredeti útmutatója kifejezetten megengedi.</li>
+</ol>
+<div class="lab-answer">
+<label><strong>Modell és deployment neve (vagy az akadály leírása):</strong></label>
+<textarea data-answer="Q02_DEPLOYMENT" rows="3"></textarea>
+</div>
+<p><strong>Elfogadási feltétel:</strong> a modell elérhető a Playgroundban, vagy az akadály pontosan dokumentált.</p>
+</section>
+<section id="feladat-saját-asszisztens-a-playgroundban-10-perc" class="level2">
+<h2 class="anchored" data-anchor-id="feladat-saját-asszisztens-a-playgroundban-10-perc">3. feladat – Saját asszisztens a Playgroundban (10 perc)</h2>
+<p>A telepített modell <strong>Playground</strong> felületén ideiglenesen saját <em>Instructions</em> szöveget adsz meg. Ez <strong>még nem külön Foundry-agent</strong>, csak a modell kipróbálása más utasításokkal.</p>
+<ol type="1">
+<li>Válassz egy témát: <strong>Azure</strong>, <strong>Linux/Debian</strong> vagy <strong>Windows Server/PowerShell</strong>.</li>
+<li>Írj saját instrukciót, amely megadja az asszisztens szerepét, a válaszok stílusát, a biztonsági szabályokat és a témakör határait.</li>
+<li>Próbáld ki két kérdéssel: egy egyszerű szakmai kérdéssel és egy összetettebb hibaelhárítási problémával.</li>
+<li>Figyeld meg, hogy az asszisztens követi-e az utasításaidat.</li>
+</ol>
+<p><strong>Ötlet:</strong> Linux-asszisztensnél kérdezhetsz lemezterület-ellenőrzésről és SSH-hibakeresésről; Azure-asszisztensnél virtuális gépek indításáról és hálózati hibákról.</p>
+<div class="lab-answer">
+<label>Választott szakterület</label><select data-answer="Q03_TOPIC"><option value="">Válassz…</option><option>Azure</option><option>Linux/Debian</option><option>Windows Server/PowerShell</option></select>
+</div>
+<div class="lab-answer">
+<label>Saját Instructions szöveged</label>
+<textarea data-answer="Q03_INSTRUCTIONS" rows="5" placeholder="Az asszisztens szerepe, válaszadási szabályai, korlátai…"></textarea>
+</div>
+<div class="lab-answer">
+<label>Két tesztkérdésed és rövid megfigyelésed</label>
+<textarea data-answer="Q03_TESTS" rows="4" placeholder="1. kérdés és tapasztalat…
+2. kérdés és tapasztalat…"></textarea>
+</div>
+</section>
+<section id="feladat-határok-tesztelése-és-a-playground-visszaállítása-5-perc" class="level2">
+<h2 class="anchored" data-anchor-id="feladat-határok-tesztelése-és-a-playground-visszaállítása-5-perc">4. feladat – Határok tesztelése és a Playground visszaállítása (5 perc)</h2>
+<ol type="1">
+<li>Tegyél fel egy <strong>szándékosan témán kívüli kérdést</strong>. Megtartja-e az asszisztens a szakterületi korlátot?</li>
+<li>Ha szükséges, pontosítsd az <em>Instructions</em> szöveget, majd ismételd meg a kérdést.</li>
+<li><strong>Töröld a saját Instructions szöveget</strong>, és <strong>indíts új beszélgetést</strong>. A modelltelepítést nem kell törölni.</li>
+</ol>
+<div class="lab-answer">
+<label>Témán kívüli kérdés és az asszisztens reakciója</label>
+<textarea data-answer="Q04_OUTSIDE" rows="3" placeholder="Mit kérdeztél, hogyan válaszolt, szükséges volt-e módosítani az instrukciót?"></textarea>
+</div>
+<div class="lab-answer">
+<label>Visszaállítás állapota</label><select data-answer="Q04_RESET"><option value="">Válassz…</option><option>Instructions törölve, új beszélgetés indítva</option><option>Nem sikerült, a megjegyzésben jelzem</option></select>
+</div>
+</section>
+<section id="feladat-saját-foundry-agent-létrehozása-10-perc" class="level2">
+<h2 class="anchored" data-anchor-id="feladat-saját-foundry-agent-létrehozása-10-perc">5. feladat – Saját Foundry-agent létrehozása (10 perc)</h2>
+<p>Most a Playground ideiglenes instrukciójától eltérően próbálj meg <strong>külön agentet</strong> létrehozni a Foundry projektben.</p>
+<ol type="1">
+<li>A projekt <strong>Build / Agents</strong> felületén válaszd az új agent létrehozását (az elnevezés a portál verziójától függhet).</li>
+<li>Adj neki egyedi nevet, például <code>itarch-linux-assistant</code> vagy <code>itarch-azure-assistant</code>.</li>
+<li>Válaszd ki a már telepített, támogatott modellt, és adj meg az előző feladat alapján rövid <strong>Instructions</strong> szöveget.</li>
+<li>Teszteld az agentet egy szakmai kérdéssel. Lehetőleg a már telepített <strong>GPT-5 Mini</strong> modellt használd; <strong>csak ingyenes (free) vagy kevés Azure-kreditbe kerülő további szolgáltatást válassz</strong>. Ha az agent létrehozása jogosultsági, modell- vagy költségkorlát miatt nem lehetséges, dokumentáld az akadályt.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Két különböző megoldás
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A Playground <em>Instructions</em> mezője a modell kipróbálásához használt utasítás. A Foundry-agent külön projekt-erőforrás lehet, saját beállításokkal. A következő Computing History webalkalmazás <strong>nem ezt az agentet fogja meghívni</strong>, hanem a korábban telepített modellt a projekt endpointján keresztül.</p>
+</div>
+</div>
+<div class="lab-answer">
+<label>Agent neve vagy a létrehozás akadálya</label><input data-answer="Q05_AGENT" placeholder="Például: itarch-linux-assistant">
+</div>
+<div class="lab-answer">
+<label>Tesztkérdés és tapasztalat</label>
+<textarea data-answer="Q05_TEST" rows="3" placeholder="Miben különbözött az agent beállítása a Playground használatától?"></textarea>
+</div>
+</section>
+<section id="feladat-azure-kredit-és-erőforrások-ellenőrzése-4-perc" class="level2">
+<h2 class="anchored" data-anchor-id="feladat-azure-kredit-és-erőforrások-ellenőrzése-4-perc">6. feladat – Azure-kredit és erőforrások ellenőrzése (4 perc)</h2>
+<p>Mielőtt a Computing History alkalmazáshoz kapcsolódnál, nézd meg, <strong>milyen Azure-erőforrások tartoznak a projektedhez</strong>, és hol tudod ellenőrizni az Azure-kredit felhasználását.</p>
+<ol type="1">
+<li>Nyisd meg az <a href="https://portal.azure.com/">Azure Portalt</a>, és keresd meg az <strong>1. feladatban feljegyzett erőforráscsoportot</strong>. Nézd meg, milyen erőforrások szerepelnek benne.</li>
+<li>Az Azure-előfizetésednél keresd meg a <strong>Cost Management / Költségkezelés</strong> vagy az elérhető kredit- és költséginformációkat. A friss modellhasználat költsége <strong>késleltetve jelenhet meg</strong>, ezért nem kell konkrét összeget látnod.</li>
+<li>Ellenőrizd, hogy az erőforráscsoportot kizárólag ehhez a feladathoz hoztad-e létre. <strong>Most még ne törölj semmit:</strong> a 7. feladatban szükséged lesz a modellre.</li>
+</ol>
+<div class="lab-answer">
+<label>Milyen erőforrásokat találtál, és hol ellenőrizhető az Azure-kredit felhasználása?</label>
+<textarea data-answer="Q06_RESOURCES" rows="3" placeholder="Erőforrástípusok; a költség- vagy kreditinformáció elérési helye; ha nem látható, azt is jelezheted."></textarea>
+</div>
+<div class="lab-answer">
+<label>Az erőforráscsoport kizárólag a HF01-hez tartozik?</label><select data-answer="Q06_DEDICATED"><option value="">Válassz…</option><option>Igen, kizárólag ehhez a házi feladathoz</option><option>Nem, más erőforrásokat is tartalmaz</option><option>Nem tudtam megállapítani</option></select>
+</div>
+</section>
+<section id="feladat-computing-history-szöveg-és-képfelismerés-15-perc" class="level2">
+<h2 class="anchored" data-anchor-id="feladat-computing-history-szöveg-és-képfelismerés-15-perc">7. feladat – Computing History: szöveg és képfelismerés (15 perc)</h2>
+<p>A Microsoft eredeti gyakorlatának végén a <strong>Computing History</strong> webalkalmazással teszteled a saját Foundry-projektedben telepített modellt. Ehhez <strong>nem a saját agent nevét</strong>, hanem a <strong>modell deployment nevét</strong> kell megadnod.</p>
+<section id="kapcsolódási-adatok-előkészítése" class="level3">
+<h3 class="anchored" data-anchor-id="kapcsolódási-adatok-előkészítése">7.1. Kapcsolódási adatok előkészítése</h3>
+<p>A Foundry-projekt kezdőlapján keresd meg a <strong>Project endpoint</strong> értéket (ne az Azure OpenAI endpointot), a <strong>deployment nevét</strong> és a <strong>Project API key</strong> értéket. <strong>Az API-kulcsot ne írd a munkafüzetbe!</strong></p>
+</section>
+<section id="a-webalkalmazás-csatlakoztatása" class="level3">
+<h3 class="anchored" data-anchor-id="a-webalkalmazás-csatlakoztatása">7.2. A webalkalmazás csatlakoztatása</h3>
+<p>Nyisd meg a <a href="https://aka.ms/computing-history-foundry">Computing History Agent webalkalmazást</a>, és add meg a szükséges kapcsolati adatokat. <strong>Az API-kulcsot soha ne másold be ebbe a munkafüzetbe, és ne add be JSON-ban!</strong> Ha nem bízol a demóoldalban, vagy nem szeretnél kulcsot megadni, dokumentáld az akadályt.</p>
+</section>
+<section id="témaköri-korlátok-kipróbálása" class="level3">
+<h3 class="anchored" data-anchor-id="témaköri-korlátok-kipróbálása">7.3. Témaköri korlátok kipróbálása</h3>
+<p>Kérdezz rá az <strong>ELIZA chatbot</strong> történetére, majd tegyél fel egy mai Azure- vagy Linux-rendszergazdai kérdést. Figyeld meg a webalkalmazás témaköri korlátait.</p>
+<div class="lab-answer">
+<label for="hf07_eliza">Mit kérdeztél, és hogyan reagált a témán kívüli kérdésre?</label>
+<textarea id="hf07_eliza" data-answer="Q07_ELIZA" rows="3"></textarea>
+</div>
+</section>
+<section id="szövegelemzés" class="level3">
+<h3 class="anchored" data-anchor-id="szövegelemzés">7.4. Szövegelemzés</h3>
+<p>Kérj egy rövid számítástechnika-történeti szövegről összefoglalást és személyek, helyek, dátumok kinyerését.</p>
+<div class="lab-answer">
+<label for="hf07_text">Milyen szöveget vagy témát használtál, és mi lett az eredmény?</label>
+<textarea id="hf07_text" data-answer="Q07_TEXT" rows="3"></textarea>
+</div>
+</section>
+<section id="képfelismerés" class="level3">
+<h3 class="anchored" data-anchor-id="képfelismerés">7.5. Képfelismerés</h3>
+<p>Töltsd le a Microsoft által biztosított <a href="https://aka.ms/computer-images">computers.zip – történeti számítógépek képei</a> állományt, csomagold ki, majd az alkalmazás <strong>Attach image (📎)</strong> funkciójával csatolj egy képet. Kérdezd: <em>Tell me about this computer.</em> Próbálj ki egy második képet is.</p>
+<div class="lab-answer">
+<label for="hf07_images">Mely képeket próbáltad ki, és mennyire volt pontos a felismerés?</label>
+<textarea id="hf07_images" data-answer="Q07_IMAGES" rows="3"></textarea>
+</div>
+</section>
+<section id="választható-kiegészítés-áramköri-lapok" class="level3">
+<h3 class="anchored" data-anchor-id="választható-kiegészítés-áramköri-lapok">7.6. Választható kiegészítés – áramköri lapok</h3>
+<p>A <a href="https://aka.ms/pcb-images">pcbs.zip – áramköri lapok képei</a> csomag egyik képével próbáld ki az alkatrész- vagy feliratfelismerést. Nem kell minden képet feltölteni. Ha kihagyod, ezt is jelezheted.</p>
+<div class="lab-answer">
+<label for="hf07_pcb">Milyen eredményt kaptál? (Választható)</label>
+<textarea id="hf07_pcb" data-answer="Q07_PCB" rows="3"></textarea>
+</div>
+</section>
+<section id="kötelező-lezárás-azure-erőforrások-takarítása" class="level3">
+<h3 class="anchored" data-anchor-id="kötelező-lezárás-azure-erőforrások-takarítása">7.7. Kötelező lezárás – Azure-erőforrások takarítása</h3>
+<p>Ha az 1. feladatban létrehozott erőforráscsoport <strong>kizárólag a HF01-hez tartozik</strong>, a tesztek után <strong>a teljes erőforráscsoportot töröld</strong>. Ezzel az abban található projekt és kapcsolódó erőforrások is törlődnek. <strong>A törlés végleges; előtte ellenőrizd a csoport nevét és tartalmát.</strong> Ha más feladathoz is használt erőforrások vannak benne, <strong>ne töröld a teljes csoportot</strong>: csak a HF01-hez tartozó, biztosan azonosított erőforrásokat távolítsd el, vagy egyeztess az oktatóval.</p>
+<p><strong>A lehetőség – Azure Portal:</strong> nyisd meg az <a href="https://portal.azure.com/">Azure Portalt</a> → <strong>Resource groups / Erőforráscsoportok</strong> → válaszd ki a HF01 erőforráscsoportját → <strong>Delete resource group / Erőforráscsoport törlése</strong> → ellenőrizd a nevet és erősítsd meg a törlést.</p>
+<p><strong>B lehetőség – PowerShell (VS Code vagy PowerShell terminál):</strong> ha már be vagy jelentkezve az Azure PowerShellbe, és a megfelelő előfizetés van kiválasztva, ellenőrizd a csoport nevét, majd töröld:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>Get-AzContext</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>Get-AzResourceGroup <span class="op">-</span>Name <span class="st">"SAJAT_HF01_EROFORRASCSOPORT"</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>Remove-AzResourceGroup <span class="op">-</span>Name <span class="st">"SAJAT_HF01_EROFORRASCSOPORT"</span> <span class="op">-</span>Force</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A <code>SAJAT_HF01_EROFORRASCSOPORT</code> helyére az <strong>1. feladatban rögzített pontos nevet</strong> írd. A <code>-Force</code> miatt a parancs nem kér külön megerősítést, ezért <strong>csak a név és a tartalom ellenőrzése után</strong> futtasd. Ha a törlés még folyamatban van, várd meg a befejezését.</p>
+<div class="lab-answer">
+<label for="hf07_cleanup">Melyik erőforráscsoportot törölted, milyen módszerrel, vagy miért nem tudtad törölni?</label>
+<textarea id="hf07_cleanup" data-answer="Q07_CLEANUP" rows="3"></textarea>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Biztonság és letöltések
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A képcsomagokat a Microsoft eredeti útmutatója hivatkozza. Csak a feladat céljára használd őket, és a ZIP-et ellenőrizd a szokásos vírusvédelmi eszközökkel. Ha a letöltést a böngésző vagy a vírusvédelem blokkolja, ne kerüld meg a védelmet; írd le az akadályt. A Computing History webalkalmazás <strong>saját képfeltöltő funkcióját</strong> használd, a Quarto-beadáshoz nem kell képet csatolni.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="mentés-és-beadás" class="level2">
+<h2 class="anchored" data-anchor-id="mentés-és-beadás">Mentés és beadás</h2>
+<p>A válaszok automatikusan mentődnek ebben a böngészőben. <strong>Csak a Neptun-kód kötelező</strong>; az üres válaszmezők nem akadályozzák a beadást. A <strong>Beadás</strong> gomb először összesítést mutat, majd a megerősítés után az Azure backendnek küldi a JSON-adatokat. A <strong>JSON export</strong> biztonsági másolat; önmagában nem jelent szerveres beadást.</p>
+<div class="actions">
+<button id="submit-button" type="button" onclick="openSubmissionSummary()">
+📤 Beadás
+</button>
+<button type="button" onclick="exportSubmissionJson()">
+💾 JSON export
+</button>
+<button type="button" onclick="clearAnswers()">
+Helyi adatok törlése
+</button>
+<p><span id="save-status" role="status"></span></p>
+</div>
+<p id="submission-deadline-note">
+<strong>Beadási határidő:</strong> 2026. november 6. 11:40 (magyar idő).
+</p>
+<div id="submission-summary" class="submission-summary" hidden="">
+<h3 class="anchored">
+Beadás előtti összesítés
+</h3>
+<div id="submission-summary-body">
+
+</div>
+<div class="actions">
+<button type="button" onclick="closeSubmissionSummary()">
+Vissza a javításhoz
+</button>
+<button id="confirm-submit-button" type="button" onclick="confirmSubmission()">
+Beadás megerősítése
+</button>
+</div>
+</div>
+<div id="submission-result" role="status" aria-live="polite">
+
+</div>
+<div id="tracking-panel" class="submission-summary" hidden="">
+<strong>Aktivitás ezen a gépen</strong>
+<p>
+Időmérés: <span id="tracking-time-status">–</span> · Eseménykövetés: <span id="tracking-event-status">–</span>
+</p>
+<p>
+Becsült aktív idő: <span id="activity-active-time">0:00</span> · Szerkesztések: <span id="activity-edit-count">0</span>
+</p>
+<p>
+Első megnyitás: <span id="activity-started">–</span> · Utolsó aktivitás: <span id="activity-last">–</span>
+</p>
+</div>
+<style>
+.lab-answer {margin:1.1rem 0 1.4rem;padding:1rem 1.1rem;background:var(--bs-tertiary-bg,#f7f9fb);border:1px solid var(--bs-border-color,#dee2e6);border-radius:10px;}
+.lab-answer label {display:block;font-weight:600;margin:0 0 .55rem;line-height:1.45;}
+.lab-answer input,.lab-answer select,.lab-answer textarea {display:block;box-sizing:border-box;width:100%;max-width:100%;padding:.7rem .85rem;border:1px solid #adb5bd;border-radius:7px;background:var(--bs-body-bg,#fff);color:var(--bs-body-color,#212529);font:inherit;line-height:1.5;}
+.lab-answer textarea {min-height:6.5rem;resize:vertical;white-space:pre-wrap;}
+.lab-answer input:focus,.lab-answer textarea:focus,.lab-answer select:focus {outline:2px solid #387ac5;outline-offset:1px;}
+.actions {display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;margin:1rem 0}
+.actions button {padding:.55rem .9rem;border:1px solid #77808a;border-radius:6px;background:#fff;cursor:pointer}
+.actions button:disabled {opacity:.5;cursor:not-allowed}
+.submission-summary {border:1px solid #c8d0d8;border-radius:9px;padding:1rem;margin:1rem 0;background:#fafbfc}
+.submission-summary[hidden] {display:none}
+#submission-result {margin:1rem 0}
+</style>
+<script src="../config/setup.js"></script>
+<script>
+(() => {
+  'use strict';
+  const CONFIG = Object.assign({timeTracking:false,eventTracking:false,showTrackingPanel:false},window.ITARCH_SETUP||{});
+  const STORAGE_KEY = 'itarch_hf01_answers_2026';
+  // OKTATÓI BEÁLLÍTÁS: a végleges határidőt itt add meg ISO 8601 formában,
+  // pl. '2026-10-29T11:40:00+01:00'. A null azt jelenti, hogy nincs korlátozás.
+  const SUBMISSION_DEADLINE_ISO = '2026-11-06T11:40:00+01:00';
+  const ENDPOINT = 'https://itarch-backend-fpdsf6brfpanf5d8.northeurope-01.azurewebsites.net/api/submit';
+  const $ = id => document.getElementById(id);
+  const fields = () => [...document.querySelectorAll('[data-answer]')];
+  const studentId = () => ($('neptun')?.value||'').trim().toUpperCase();
+  const validId = () => /^[A-Z0-9]{6}$/.test(studentId());
+  const nowIso = () => new Date().toISOString();
+  const deadline = SUBMISSION_DEADLINE_ISO ? new Date(SUBMISSION_DEADLINE_ISO) : null;
+  const closed = () => deadline && !isNaN(deadline.getTime()) && Date.now() > deadline.getTime();
+  const started = nowIso();
+  let activity = {started_at:started,last_activity_at:started,active_seconds_estimate:0,edit_count:0,events:[]};
+  let lastInteraction = Date.now();
+  const esc = v => String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const logEvent = (type) => {if(CONFIG.eventTracking) activity.events.push({type,at:nowIso()});};
+  const answers = () => Object.fromEntries(fields().filter(f=>f.dataset.answer!=='STUDENT_ID').map(f=>[f.dataset.answer,f.value]));
+  const save = (message=false) => {
+    activity.last_activity_at=nowIso();
+    try {localStorage.setItem(STORAGE_KEY,JSON.stringify({student_id:studentId(),answers:answers(),activity}));
+      if(message) $('save-status').textContent='✓ Helyi mentés kész';
+    } catch(e) {if(message) $('save-status').textContent='⚠ Helyi mentés nem érhető el';}
+  };
+  const load = () => {
+    try {const stored=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null'); if(!stored)return;
+      if(stored.student_id) $('neptun').value=stored.student_id;
+      fields().forEach(f=>{if(f.dataset.answer!=='STUDENT_ID' && Object.hasOwn(stored.answers||{},f.dataset.answer))f.value=stored.answers[f.dataset.answer]});
+      if(stored.activity)activity=Object.assign(activity,stored.activity);
+    }catch(e){}
+  };
+  const renderActivity = () => {
+    $('tracking-panel').hidden=!CONFIG.showTrackingPanel;
+    $('tracking-time-status').textContent=CONFIG.timeTracking?'bekapcsolva':'kikapcsolva';
+    $('tracking-event-status').textContent=CONFIG.eventTracking?'bekapcsolva':'kikapcsolva';
+    const sec=activity.active_seconds_estimate||0;
+    $('activity-active-time').textContent=`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;
+    $('activity-edit-count').textContent=activity.edit_count||0;
+    $('activity-started').textContent=activity.started_at||'–';
+    $('activity-last').textContent=activity.last_activity_at||'–';
+  };
+  const refreshDeadline = () => {
+    const isClosed=closed();
+    $('submit-button').hidden=!!isClosed;
+    if($('confirm-submit-button'))$('confirm-submit-button').disabled=!!isClosed||!validId();
+    $('submission-deadline-note').textContent=deadline && !isNaN(deadline.getTime())
+      ? `Beadási határidő: ${deadline.toLocaleString('hu-HU',{timeZone:'Europe/Budapest'})} (magyar idő)${isClosed?' – lejárt':''}`
+      : 'Beadási határidő: még nincs beállítva a munkafüzetben.';
+  };
+  const payload = () => ({schema_version:1,course:'ITARCH',assignment:'hf01',student_id:studentId(),submitted_at:nowIso(),answers:answers(),checks:{},activity_summary:activity});
+  window.openSubmissionSummary = () => {
+    refreshDeadline();if(closed())return;
+    const fs=fields().filter(f=>f.dataset.answer!=='STUDENT_ID');
+    const missing=fs.filter(f=>!f.value.trim());
+    const groups=[...new Set(missing.map(f=>(f.dataset.answer.match(/^Q(\d\d)/)||[])[1]).filter(Boolean))];
+    const complete=fs.length-missing.length;
+    $('submission-summary-body').innerHTML=`<p><strong>Neptun:</strong> ${esc(studentId()||'nincs megadva')} ${validId()?'✓':'⚠ 6 betű/szám szükséges'}</p>
+      <p><strong>Kitöltött mezők:</strong> ${complete}/${fs.length} (${Math.round(100*complete/Math.max(1,fs.length))}%)</p>
+      <p><strong>Hiányos feladatok:</strong> ${groups.length?groups.map(x=>Number(x)).join(', '):'nincs'}</p>
+      ${missing.length?`<p>Összesen ${missing.length} mező üres. A beadás ettől még lehetséges; ellenőrizd, hogy szándékosan hagytad-e üresen.</p>`:''}
+      <p>A szintaktikai ellenőrző gombok használata nem kötelező. Biztosan beadod?</p>`;
+    $('submission-summary').hidden=false;
+    $('submission-summary').scrollIntoView({behavior:'smooth',block:'start'});
+    logEvent('submission_summary_opened');save();refreshDeadline();
+  };
+  window.closeSubmissionSummary=()=>{$('submission-summary').hidden=true;};
+  const download = data => {
+    const file=`ITARCH_hf01_${data.student_id}_${data.submitted_at.replace(/[:.]/g,'-')}.json`;
+    const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'});
+    const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=file;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
+  window.exportSubmissionJson=()=>{if(!validId()){$('submission-result').textContent='⚠ A JSON exporthoz 6 karakteres Neptun-kód szükséges.';return;}logEvent('submission_json_exported');save();download(payload());};
+  window.confirmSubmission=async()=>{
+    if(closed()){$('submission-result').textContent='⚠ A beadási határidő lejárt.';refreshDeadline();return;}
+    if(!validId()){$('submission-result').textContent='⚠ Adj meg érvényes, 6 karakteres Neptun-kódot.';return;}
+    const btn=$('confirm-submit-button');btn.disabled=true;
+    $('submission-result').textContent='Beadás folyamatban…';
+    try {
+      const response=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload())});
+      const result=await response.json().catch(()=>null);
+      if(!response.ok||!result||result.success!==true)throw new Error((result&&result.error)||`HTTP ${response.status}`);
+      logEvent('submission_succeeded');save();$('submission-summary').hidden=true;
+      $('submission-result').textContent=`✓ Beadás sikeres. Azonosító: ${result.submission_id||'–'}`;
+    }catch(e){logEvent('submission_failed');save();$('submission-result').textContent='⚠ A szerveres beadás nem sikerült ('+e.message+'). A helyi mentés megmaradt; próbáld újra, vagy készíts JSON exportot.';}
+    finally {btn.disabled=false;refreshDeadline();}
+  };
+  window.clearAnswers=()=>{
+    if(!confirm('Biztosan törlöd az összes helyben mentett választ és aktivitási adatot?'))return;
+    fields().forEach(f=>f.value='');
+    try{localStorage.removeItem(STORAGE_KEY)}catch(e){}
+    activity={started_at:nowIso(),last_activity_at:nowIso(),active_seconds_estimate:0,edit_count:0,events:[]};
+    $('submission-summary').hidden=true;$('submission-result').textContent='';$('save-status').textContent='Helyi adatok törölve.';renderActivity();
+  };
+  document.addEventListener('DOMContentLoaded',()=>{
+    load();refreshDeadline();renderActivity();
+    fields().forEach(f=>{f.addEventListener('input',()=>{
+      if(f.dataset.answer==='STUDENT_ID')f.value=f.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
+      activity.edit_count++;lastInteraction=Date.now();logEvent('answer_edited');save();renderActivity();
+    });f.addEventListener('change',()=>save());});
+    document.addEventListener('keydown',()=>lastInteraction=Date.now());
+    document.addEventListener('mousemove',()=>lastInteraction=Date.now(),{passive:true});
+    document.addEventListener('visibilitychange',()=>save());
+    window.addEventListener('beforeunload',()=>save());
+    setInterval(()=>{if(CONFIG.timeTracking&&!document.hidden&&Date.now()-lastInteraction<120000){activity.active_seconds_estimate++;if(activity.active_seconds_estimate%10===0)save();renderActivity();}},1000);
+    setInterval(refreshDeadline,30000);
+  });
+})();
+</script>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

@@ -1167,5 +1167,12 @@
     "title": "IT-architektúra – Csoportprojekt beadása",
     "section": "",
     "text": "Határidő: 2026. december 10., 11:40 (magyarországi idő).\nProjektkiírás és értékelés (PDF)\nCsapatonként egy beadás szükséges, a beadás a határidőig módosítható.\n\nPiszkozat exportálása JSON-baJSON visszatöltéseNyomtatás / PDFHelyi piszkozat törléseProjekt beadása"
+  },
+  {
+    "objectID": "teacher/practice-stats.html",
+    "href": "teacher/practice-stats.html",
+    "title": "AI-free – oktatói gyakorlási statisztika",
+    "section": "",
+    "text": "A gyakorlási eredmények tájékoztató jellegűek, nem részei a féléves jegynek. A Neptun-kód névsorellenőrzött, de nem igazolja a személyazonosságot.Oktatói kulcs:Betöltés / frissítésCSV export\n\nA lefedettség minden próbálkozásra vonatkozik. A nehézségi táblázat alapértelmezésben hallgatónként és változatonként az első megkezdett próbálkozásból indul ki; ha nincs beadás, a pontátlagba nem kerül be.\nVáltozatok összehasonlításaPróbálkozások:Első / hallgató / változatMindegyikA pontátlag csak beadott eredményekből készül. A késve beérkezett beadások nem szerepelnek az időátlagban. Az idő lejárta nem bizonyítja önmagában, hogy kevés volt az idő.\nFeladatonkénti nehézségVáltozat:ABCDElfogadott és ellenőrizendő pontok aránya a maximális pontszámhoz viszonyítva. Az utóbbi nem automatikusan hibás. A teljesen üres feladatok aránya külön látszik.\nHallgatói aktivitásSzűrés:Minden hallgatóMegkezdteBeadtaNem kezdte el\nPróbálkozások naplója\nOktatói tesztpróbálkozásokNem részei a hallgatói mutatóknak és CSV-exportnak."
   }
 ]

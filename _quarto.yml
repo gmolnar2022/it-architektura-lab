@@ -8,6 +8,7 @@ project:
     - hf01\index.qmd
     - projekt-beadas/index.qmd
     - teacher/index.qmd
+    - teacher/practice-stats.qmd
   resources:
     - config/**
     - files/**

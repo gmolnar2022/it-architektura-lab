@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>AI-free – közös cheat sheet – IT Architektúra – Gyakorlatok</title>
+<title>AI-free – cheat sheetek – IT Architektúra – Gyakorlatok</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -184,7 +184,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">AI-free – közös cheat sheet</h1>
+<h1 class="title">AI-free – cheat sheetek</h1>
 </div>
 
 
@@ -203,110 +203,276 @@ ul.task-list li input[type="checkbox"] {
 
 <style>
 
+
 .exam-samples{--ex-border:#cbd5e1;--ex-bg:#f5f8fc;--ex-text:#1e293b;--ex-blue:#145e9a;max-width:100%;font-family:system-ui,sans-serif;color:var(--ex-text)}
 .exam-samples *{box-sizing:border-box}.ex-note,.ex-card,.ex-bar{border:1px solid var(--ex-border);border-radius:8px;padding:1rem;margin:1rem 0;background:white}.ex-note{background:#eff6fc}.ex-bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;box-shadow:0 2px 6px #0001}.ex-bar strong{margin-right:auto}.ex-btn{font:inherit;border:1px solid #145e9a;border-radius:6px;padding:.45rem .8rem;background:#fff;color:#145e9a;cursor:pointer}.ex-btn.primary{background:#145e9a;color:white}.ex-btn:disabled{opacity:.5;cursor:default}.ex-card h3{margin:0 0 .5rem;font-size:1.12rem}.ex-platform{font-size:.88rem;color:#475569}.ex-points{float:right;color:#145e9a;font-weight:600}.ex-prompt{white-space:pre-wrap;margin:.8rem 0;overflow-wrap:anywhere}.ex-hint{background:#f1f5f9;padding:.6rem;border-radius:4px;font-size:.92rem;margin:.5rem 0}.ex-answer{display:block;width:100%;font: .92rem/1.5 Consolas,monospace;min-height:5.5rem;resize:vertical;border:1px solid #94a3b8;border-radius:5px;padding:.65rem;background:white;color:#111827}.ex-flow{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.9rem 0}.ex-flow div{flex:1 1 125px;min-height:68px;display:grid;place-items:center;text-align:center;background:#e8f1fa;border:1px solid #aac2d9;border-radius:6px;font-size:.9rem;padding:.5rem}.ex-flow span{font-size:1.25rem;color:#145e9a}.ex-table{width:100%;border-collapse:collapse;font-size:.92rem}.ex-table th,.ex-table td{text-align:left;vertical-align:top;padding:.45rem;border-bottom:1px solid #dbe3eb;overflow-wrap:anywhere}.ex-table th{width:32%;background:#f1f5f9}.ex-code{white-space:pre-wrap;overflow-wrap:anywhere;margin:.3rem 0;font: .9rem/1.45 Consolas,monospace;background:#f1f5f9;color:#111827;padding:.5rem;border-radius:4px}.ex-section{margin:1rem 0}.ex-sheet{max-height:45vh;overflow:auto;padding:.6rem}.ex-sheet h4{font-size:1rem;margin:1rem 0 .2rem}.ex-sheet table th{width:55%;font-weight:400}.ex-sheet table th code{white-space:pre-wrap;color:#123e65}details summary{cursor:pointer;font-weight:600} .ex-nav{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0}.ex-nav a{color:#145e9a}.ex-status{font-size:.85rem;color:#475569}.ex-hidden,[hidden]{display:none!important}.ex-timer{font-variant-numeric:tabular-nums;font-weight:700;color:#145e9a} .exam-samples a{color:#145e9a}.ex-card:focus-within{border-color:#145e9a} @media(max-width:600px){.ex-flow span{display:none}.ex-bar{position:static}.ex-flow div{min-height:48px}.ex-points{float:none;display:block}} @media print{.ex-bar,.ex-btn,.ex-nav,.ex-sheet{display:none!important}.ex-card{break-inside:avoid}.ex-answer{height:60px}.ex-flow span{display:none}}
 
 
-.ex-solution{border-left:3px solid #145e9a;background:#f3f7fb;padding:.8rem;margin-top:.7rem;border-radius:4px}.ex-solution pre{white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}.ex-actions{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-top:.65rem}.ex-result{font-size:.9rem;color:#475569}.ex-score{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.75rem}.ex-score div{background:#f1f5f9;padding:.75rem;border-radius:6px}.ex-score strong{display:block;font-size:1.35rem}.ex-task-label{display:block;margin:.5rem 0 .25rem;font-size:.85rem}.ex-card button:focus-visible{outline:2px solid #145e9a;outline-offset:3px}.ex-nav{margin:0}.ex-bar{top:0}.ex-solution p{margin:.5rem 0}.ex-status{min-height:1.3em}</style><div class="exam-samples"><p>Szintaktikai emlékeztető. A nagybetűs helyőrzőket a konkrét feladat adataival helyettesítsd; a szögletes zárójel opcionális részt jelöl, nem kell begépelni.</p><div class="ex-sheet" style="max-height:none"><h4 class="anchored">Azure PowerShell</h4>
+.ex-solution{border-left:3px solid #145e9a;background:#f3f7fb;padding:.8rem;margin-top:.7rem;border-radius:4px}.ex-solution pre{white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}.ex-actions{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-top:.65rem}.ex-result{font-size:.9rem;color:#475569}.ex-score{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.75rem}.ex-score div{background:#f1f5f9;padding:.75rem;border-radius:6px}.ex-score strong{display:block;font-size:1.35rem}.ex-task-label{display:block;margin:.5rem 0 .25rem;font-size:.85rem}.ex-card button:focus-visible{outline:2px solid #145e9a;outline-offset:3px}.ex-nav{margin:0}.ex-bar{top:0}.ex-solution p{margin:.5rem 0}.ex-status{min-height:1.3em}
+
+.ex-fields{display:grid;gap:.55rem;margin:.75rem 0}.ex-field{display:grid;grid-template-columns:minmax(155px,32%) 1fr;align-items:center;gap:.75rem}.ex-field label{font-size:.92rem;font-weight:600;overflow-wrap:anywhere}.ex-field input,.ex-field select{width:100%;min-width:0;font:inherit;border:1px solid #94a3b8;border-radius:5px;padding:.5rem;background:white;color:#111827}.ex-field input:disabled,.ex-field select:disabled{background:#f1f5f9}.ex-field select{font-size:.9rem}.ex-field input[data-command]{font-family:Consolas,monospace}.ex-field input:focus,.ex-field select:focus{outline:2px solid #145e9a;outline-offset:1px}@media(max-width:600px){.ex-field{grid-template-columns:1fr;gap:.2rem}}
+</style><style>.ex-reference-page .ex-sheet{max-height:none;overflow:visible}.ex-reference-page .ex-bar{position:static}.ex-reference-page .ex-table th{width:53%}</style>
+
+## Nyomtatható cheat sheetek (PDF)
+
+Az alábbi segédletek A4-es méretben nyomtathatók.
+
+- [A – Azure / Debian 12](pdf/cheat-sheet_A_Azure_Debian12.pdf)
+- [B – Azure / Windows 11](pdf/cheat-sheet_B_Azure_Windows11.pdf)
+- [C – Azure / Windows Server 2025](pdf/cheat-sheet_C_Azure_WindowsServer2025.pdf)
+- [D – AWS / Linux](pdf/cheat-sheet_D_AWS_Linux.pdf)
+- [Mind a négy cheat sheet egyben](pdf/cheat-sheet_osszes_A-D.pdf)
+
+<div class="exam-samples ex-reference-page"><div class="ex-bar"><label for="sheet-select">Feladatsor:</label><select id="sheet-select"><option value="A">A – Azure – Debian 12 webalkalmazás</option><option value="B">B – Azure – Windows 11 és fejlesztői VM</option><option value="C">C – Azure – Windows Server 2025 és IIS</option><option value="D">D – AWS – EC2 Linux és konténerek</option></select></div><section class="ex-card" data-ref="A"><h2 class="anchored">A – Azure – Debian 12 webalkalmazás</h2><div class="ex-sheet"><p class="ex-status">Általános szintaktikai emlékeztető. A nagybetűs helyőrzőket helyettesítsd; a szögletes zárójelek opcionális elemeket jelölnek. Nem minden sor szükséges a feladatsorhoz.</p><h4 class="anchored">Azure PowerShell – előfizetés, erőforrások és VM (1–6. hét)</h4>
 <table class="ex-table caption-top table">
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th"><code>Get-AzContext</code></th>
-<td>Aktív előfizetés és kontextus</td>
+<th data-quarto-table-cell-role="th"><code>Connect-AzAccount; Get-AzContext</code></th>
+<td>Bejelentkezés és aktív kontextus</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>Get-AzSubscription</code></th>
+<td>Előfizetések; Name, State, Id</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Set-AzContext -Subscription SUBSCRIPTION</code></th>
+<td>Aktív előfizetés kiválasztása</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>Get-AzResourceGroup [-Name RG]</code></th>
+<td>Erőforráscsoportok; ResourceGroupName, Location</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Get-AzResource -ResourceGroupName RG</code></th>
+<td>Egy csoport erőforrásai; Name, ResourceType, Location</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th"><code>Get-AzVM [-ResourceGroupName RG] [-Name VM] [-Status]</code></th>
-<td>VM-erőforrás / állapot</td>
+<td>VM; Name, Location, ResourceGroupName; Status kapcsolóval energiaállapot is</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th"><code>Get-AzResourceGroup [-Name RG]</code></th>
-<td>Erőforráscsoportok</td>
+<th data-quarto-table-cell-role="th"><code>Start-AzVM -ResourceGroupName RG -Name VM</code></th>
+<td>VM indítása</td>
 </tr>
 <tr class="even">
+<th data-quarto-table-cell-role="th"><code>Stop-AzVM -ResourceGroupName RG -Name VM [-Force]</code></th>
+<td>VM leállítása és felszabadítása; Force: megerősítés nélkül</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Get-AzDisk -ResourceGroupName RG -DiskName DISK</code></th>
+<td>Azure-lemez; DiskSizeGB</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>Get-AzPublicIpAddress -ResourceGroupName RG</code></th>
+<td>Publikus IP-erőforrás; Name, IpAddress</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Get-AzNetworkInterface -ResourceGroupName RG</code></th>
+<td>Hálózati interfészek; Name, IpConfigurations</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>Remove-AzResourceGroup -Name RG</code></th>
+<td>Erőforráscsoport és tartalma törlése (csak szimulációban!)</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Get-Command CMDLET; Get-Help CMDLET</code></th>
+<td>Parancs és súgó (általános emlékeztető)</td>
+</tr>
+</tbody>
+</table>
+<h4 class="anchored">PowerShell – objektumok, pipeline, változók (1–5. hét)</h4>
+<table class="ex-table caption-top table">
+<tbody>
+<tr class="odd">
 <th data-quarto-table-cell-role="th"><code>... | Select-Object MEZŐ1, MEZŐ2</code></th>
-<td>Objektumtulajdonságok kiválasztása</td>
-</tr>
-</tbody>
-</table>
-<h4 class="anchored">Windows PowerShell</h4>
-<table class="ex-table caption-top table">
-<tbody>
-<tr class="odd">
-<th data-quarto-table-cell-role="th"><code>Get-Process</code></th>
-<td>Folyamatok; Name, Id, WS (working set)</td>
+<td>Tulajdonságok kiválasztása</td>
 </tr>
 <tr class="even">
+<th data-quarto-table-cell-role="th"><code>... | Select-Object -First N [MEZŐK]; ... | Select-Object -Last N</code></th>
+<td>Első/utolsó N elem</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>... | Select-Object -ExpandProperty MEZŐ</code></th>
+<td>Tulajdonság értékének kibontása</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>... | Where-Object { $_.MEZŐ -eq ÉRTÉK }</code></th>
+<td>Szűrés; $_ az aktuális objektum; -ne, -gt, -lt, -like</td>
+</tr>
+<tr class="odd">
 <th data-quarto-table-cell-role="th"><code>... | Sort-Object -Property MEZŐ [-Descending]</code></th>
-<td>Rendezés</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th"><code>... | Select-Object -First N MEZŐ1, MEZŐ2</code></th>
-<td>Első N találat és tulajdonságok</td>
+<td>Növekvő / csökkenő rendezés</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th"><code>Copy-Item -Path FORRÁS -Destination CÉL</code></th>
-<td>Fájl másolása</td>
+<th data-quarto-table-cell-role="th"><code>... | Format-Table [MEZŐK]</code></th>
+<td>Táblázatos megjelenítés</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th"><code>Get-Content ÚTVONAL</code></th>
-<td>Fájl tartalma</td>
+<th data-quarto-table-cell-role="th"><code>$x = PARANCS; $x.MEZŐ</code></th>
+<td>Változó, objektumtulajdonság</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th"><code>Get-SmbShare [-Name NÉV]</code></th>
-<td>SMB megosztások</td>
+<th data-quarto-table-cell-role="th"><code>if (FELTÉTEL) { ... } else { ... }</code></th>
+<td>Elágazás</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th"><code>Test-NetConnection CÍM -Port PORT</code></th>
-<td>TCP-elérhetőség; TcpTestSucceeded</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th"><code>New-Item -ItemType Directory -Path MAPPA; Set-Location MAPPA</code></th>
-<td>Mappa létrehozása, belépés; mkdir és cd aliasok</td>
+<th data-quarto-table-cell-role="th"><code>Select-Object @{Name="ÚJMEZŐ";Expression={ ... }}</code></th>
+<td>Számított tulajdonság; pl. Status objektumok feldolgozása</td>
 </tr>
 </tbody>
 </table>
-<h4 class="anchored">Linux Bash</h4>
+<h4 class="anchored">Linux Bash – fájlok, mappák és jogosultságok (6–7. hét)</h4>
 <table class="ex-table caption-top table">
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th"><code>pwd; ls -l; cd MAPPA</code></th>
-<td>Mappa, részletes lista, váltás</td>
+<th data-quarto-table-cell-role="th"><code>pwd; cd MAPPA; ls [-l] [-a]</code></th>
+<td>Aktuális hely, váltás, listázás; -l részletes, -a rejtett elemekkel</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th"><code>mkdir -p MAPPA; cp FORRÁS CÉL; cat FÁJL</code></th>
-<td>Létrehozás, másolás, megtekintés</td>
+<th data-quarto-table-cell-role="th"><code>ls -ld MAPPA</code></th>
+<td>A mappa saját adatai, nem a tartalma</td>
 </tr>
 <tr class="odd">
+<th data-quarto-table-cell-role="th"><code>mkdir [-p] MAPPA</code></th>
+<td>Mappa létrehozása; -p hiányzó szülőmappák is</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>cp FORRÁS CÉL; cat FÁJL</code></th>
+<td>Másolás; tartalom megjelenítése</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>echo "SZÖVEG" &gt; FÁJL; echo "SZÖVEG" &gt;&gt; FÁJL</code></th>
+<td>Felülírás / hozzáfűzés</td>
+</tr>
+<tr class="even">
 <th data-quarto-table-cell-role="th"><code>chmod MÓD FÁJL</code></th>
-<td>r=4, w=2, x=1; tulajdonos/csoport/egyéb</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th"><code>hostname; uptime; free -h</code></th>
-<td>Gépnév, üzemidő, memória</td>
+<td>Jogok: r=4, w=2, x=1; tulajdonos/csoport/egyéb; pl. 640 = rw-r-----</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th"><code>systemctl status SZOLGÁLTATÁS</code></th>
-<td>Szolgáltatás állapota</td>
+<th data-quarto-table-cell-role="th"><code>chmod u+x FÁJL; bash -n FÁJL; ./FÁJL</code></th>
+<td>Futtatási jog, szintaxisellenőrzés, futtatás</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th"><code>ssh FELHASZNÁLÓ@CÍM</code></th>
-<td>Távoli bejelentkezés</td>
+<th data-quarto-table-cell-role="th"><code>find MAPPA; cmp FÁJL1 FÁJL2</code></th>
+<td>Könyvtárfa, fájlok azonossága</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>~ / $HOME / . / ..</code></th>
+<td>Home, aktuális mappa, szülőmappa</td>
 </tr>
 </tbody>
 </table>
-<h4 class="anchored">Git és GitHub</h4>
+<h4 class="anchored">Linux – szövegfeldolgozás és rendszerfigyelés (6–7. hét)</h4>
 <table class="ex-table caption-top table">
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th"><code>git status; git diff; git diff --staged</code></th>
-<td>Állapot, módosítások, staged eltérések</td>
+<th data-quarto-table-cell-role="th"><code>tail -n N FÁJL; tail -n +N FÁJL</code></th>
+<td>Utolsó N sor / N. sortól a végéig</td>
 </tr>
 <tr class="even">
+<th data-quarto-table-cell-role="th"><code>cut -d';' -fN FÁJL</code></th>
+<td>Pontosvesszővel elválasztott N. mező</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>wc -l</code></th>
+<td>Sorok száma</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>awk -F';' 'NR&gt;1 {print $N}' FÁJL</code></th>
+<td>Fejléc után az N. mező; N helyére oszlopszám</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>awk -F';' 'NR&gt;1 {s+=$N} END {print s}' FÁJL</code></th>
+<td>Numerikus oszlop összegzése fejléc nélkül</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>grep MINTA FÁJL; tr -d '%'</code></th>
+<td>Szövegszűrés, százalékjel eltávolítása</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>hostname; whoami; date</code></th>
+<td>Gépnév, bejelentkezett felhasználó, dátum</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>uptime -p; df -P /; free -m; free -h</code></th>
+<td>Üzemidő, gyökérfájlrendszer, memória MiB-ban / olvasható formában</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>v=$(PARANCS); echo "$v"; printf</code></th>
+<td>Parancshelyettesítés, változó kiírása</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>if [[ ... ]]; then ...; else ...; fi</code></th>
+<td>Elágazás, -gt/-lt/-eq egész számokra</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>for i in ...; do ...; done; while ...; do ...; done</code></th>
+<td>Ciklus, sleep N másodperc</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>while IFS=';' read -r a b c; do ...; done</code></th>
+<td>Pontosvesszős sorok feldolgozása</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>$1; $2; ${1:-3}; exit 1</code></th>
+<td>Paraméterek, alapérték, hibakód</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>crontab -e; crontab -l</code></th>
+<td>Ütemezés szerkesztése/listázása</td>
+</tr>
+</tbody>
+</table>
+<h4 class="anchored">Linux – hálózat és SSH (6. hét)</h4>
+<table class="ex-table caption-top table">
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>ssh FELHASZNÁLÓ@IP</code></th>
+<td>SSH-kapcsolat</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>ip -br addr; ip -4 addr show; hostname -I</code></th>
+<td>Interfészek, IPv4-címek, gép IP-címei</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>ip route; ip -4 route</code></th>
+<td>Útvonalak</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>ping -c N CÉL</code></th>
+<td>N ICMP-kérés; sikertelenség nem bizonyít teljes hálózati hibát</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>nslookup NÉV</code></th>
+<td>DNS-feloldás</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>curl -I URL; curl --fail URL</code></th>
+<td>HTTP-fejléc, kérés hibajelzéssel</td>
+</tr>
+</tbody>
+</table>
+<h4 class="anchored">Git és GitHub (7–9. hét)</h4>
+<table class="ex-table caption-top table">
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>git init -b main; git status</code></th>
+<td>Helyi repository, állapot</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>git config --global user.name NÉV; git config --global user.email EMAIL</code></th>
+<td>Szerző beállítása</td>
+</tr>
+<tr class="odd">
 <th data-quarto-table-cell-role="th"><code>git add FÁJL; git commit -m "ÜZENET"</code></th>
 <td>Staging, commit</td>
 </tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>git diff; git diff --staged</code></th>
+<td>Nem staged / staged eltérések</td>
+</tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th"><code>git log --oneline</code></th>
+<th data-quarto-table-cell-role="th"><code>git log --oneline; git log --all --oneline --graph</code></th>
 <td>Commitelőzmények</td>
 </tr>
 <tr class="even">
@@ -314,33 +480,69 @@ ul.task-list li input[type="checkbox"] {
 <td>Ág létrehozása/váltása/listázása</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th"><code>git push TÁVOLI ÁG; git pull</code></th>
-<td>Feltöltés, távoli változások beolvasztása</td>
+<th data-quarto-table-cell-role="th"><code>git merge ÁG</code></th>
+<td>Ág beolvasztása; konfliktus után javítás, add, commit</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>git remote add origin URL; git remote -v</code></th>
+<td>Távoli repository beállítása, listázása</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>git clone URL; git fetch origin; git pull</code></th>
+<td>Klónozás; letöltés integrálás nélkül; letöltés és integrálás</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>git push [-u] origin ÁG; git push origin HELYI:TÁVOLI</code></th>
+<td>Feltöltés; upstream beállítása; eltérő távoli ágnév</td>
 </tr>
 </tbody>
 </table>
-<h4 class="anchored">Docker és Compose</h4>
+<h4 class="anchored">Docker és Docker Compose (8–9., 11. hét)</h4>
 <table class="ex-table caption-top table">
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th"><code>docker run [-d] [--name NÉV] [-p HOST:CONTAINER] IMAGE</code></th>
-<td>Konténer indítása; opcionális háttér, név, port</td>
+<th data-quarto-table-cell-role="th"><code>docker run [--rm] [-d] [--name NÉV] [-p HOST:CONTAINER] IMAGE</code></th>
+<td>Konténer indítása; háttér, név, port; --rm automatikus törlés kilépéskor</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th"><code>docker ps [-a]; docker images</code></th>
 <td>Konténerek és image-ek</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th"><code>docker stop NÉV; docker rm NÉV</code></th>
-<td>Leállítás és törlés</td>
+<th data-quarto-table-cell-role="th"><code>docker stop NÉV; docker rm NÉV; docker rmi IMAGE</code></th>
+<td>Leállítás, konténer- és image-törlés</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th"><code>docker build -t NÉV:TAG KONTEXTUS</code></th>
-<td>Image építése Dockerfile-ból</td>
+<td>Image építés; . = aktuális könyvtár mint build context</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th"><code>curl -I http://localhost:PORT</code></th>
-<td>HTTP-fejléc helyi ellenőrzése</td>
+<th data-quarto-table-cell-role="th"><code>docker tag FORRÁS:TAG FELHASZNÁLÓ/REPO:TAG; docker push IMAGE</code></th>
+<td>Registry-címkézés, feltöltés</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>docker login; docker pull IMAGE</code></th>
+<td>Hitelesítés, image letöltése</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>docker logs NÉV; docker exec NÉV PARANCS</code></th>
+<td>Napló, parancs a futó konténerben</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>docker network create NÉV; docker network ls</code></th>
+<td>Konténerhálózat létrehozása/listázása</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>docker volume create NÉV; docker volume ls</code></th>
+<td>Tartós tároló létrehozása/listázása</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>docker run --network HÁLÓ -v VOLUME:/CÉL [-e KULCS=ÉRTÉK] IMAGE [PARANCS]</code></th>
+<td>Hálózat, volume, környezeti változó, indítási parancs</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>FROM; COPY; WORKDIR; RUN; EXPOSE; CMD</code></th>
+<td>Dockerfile alaputasításai; EXPOSE nem publikál host portot</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th"><code>docker compose config; docker compose up [-d]</code></th>
@@ -351,70 +553,1287 @@ ul.task-list li input[type="checkbox"] {
 <td>Projekt állapota, naplók</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th"><code>docker compose down; docker volume ls</code></th>
-<td>Projekt leállítása, volume-ok listája</td>
+<th data-quarto-table-cell-role="th"><code>docker compose down; docker compose down -v</code></th>
+<td>Leállítás és projekt-erőforrások eltávolítása; -v a kapcsolódó volume-okat is törölheti</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th"><code>ports: - "HOST:CONTAINER"</code></th>
-<td>YAML portleképezés; bal oldal a host</td>
+<th data-quarto-table-cell-role="th"><code>services: app: image: IMAGE ports: - "HOST:CONTAINER"</code></th>
+<td>YAML: behúzás; host port balra, konténerport jobbra; named volumes a volumes részben</td>
 </tr>
 </tbody>
 </table>
-<h4 class="anchored">Hálózat és AWS</h4>
+<h4 class="anchored">Hálózat és biztonság (4–6., 10. hét)</h4>
 <table class="ex-table caption-top table">
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th"><code>SSH: 22; RDP: 3389; HTTP: 80; HTTPS: 443; SMB: 445</code></th>
+<th data-quarto-table-cell-role="th"><code>SSH 22 · RDP 3389 · HTTP 80 · HTTPS 443 · SMB 445</code></th>
 <td>Szokásos TCP-portok</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th"><code>IPv4/32</code></th>
-<td>Egyetlen IPv4-cím</td>
+<th data-quarto-table-cell-role="th"><code>IPv4/32; 0.0.0.0/0</code></th>
+<td>Egy IPv4-cím / minden IPv4-cím</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th"><code>NSG: direction, source, destination port, protocol, action, priority</code></th>
-<td>Azure szabály fő elemei; kisebb prioritásszám előbb</td>
+<th data-quarto-table-cell-role="th"><code>NSG: Source, Source port, Destination, Destination port, Protocol, Direction, Action, Priority</code></th>
+<td>Azure szabály; kisebb prioritásszám előbb; NIC/subnet hatókör</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th"><code>Security Group: inbound, source CIDR, protocol, port</code></th>
-<td>AWS szabály; engedélyező szabályok</td>
+<th data-quarto-table-cell-role="th"><code>Security Group: inbound/outbound, type, protocol, port range, source CIDR</code></th>
+<td>AWS állapottartó engedélyező szabályok</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th"><code>aws ec2 describe-instances --region RÉGIÓ [--query KIFEJEZÉS] --output table</code></th>
-<td>EC2-példányok</td>
+<th data-quarto-table-cell-role="th"><code>Test-NetConnection CÍM -Port PORT</code></th>
+<td>TCP-elérhetőség (Windows kliens); nem igazolja az alkalmazás/bejelentkezés sikerét</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th"><code>aws ec2 describe-vpcs --region RÉGIÓ --output table</code></th>
-<td>VPC-k</td>
+<th data-quarto-table-cell-role="th"><code>curl -I URL</code></th>
+<td>HTTP-válasz fejléce, státuszkód; helyi és külső teszt különbözik</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th"><code>aws s3 ls</code></th>
-<td>S3 bucketek listázása</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th"><code>EC2 / VPC / S3</code></th>
-<td>VM / virtuális hálózat / objektumtárolás megfelelői</td>
+<th data-quarto-table-cell-role="th"><code>DNS / IP / TCP / HTTP</code></th>
+<td>Névfeloldás, hálózati címzés, kapcsolat, alkalmazásréteg</td>
 </tr>
 </tbody>
 </table>
-<h4 class="anchored">CI/CD</h4>
+<h4 class="anchored">Azure Container Apps és CI/CD (9. hét)</h4>
 <table class="ex-table caption-top table">
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th"><code>Git push → workflow → build → registry → deploy</code></th>
-<td>Egy lehetséges automatizált folyamat</td>
+<th data-quarto-table-cell-role="th"><code>Git push; workflow; build/test; registry; deploy; ellenőrzés</code></th>
+<td>CI: integráció és tesztelés; CD: kiadás/telepítés</td>
 </tr>
 <tr class="even">
+<th data-quarto-table-cell-role="th"><code>Container Apps environment; container app; ingress; target port; revision</code></th>
+<td>Környezet, alkalmazás, külső elérés, konténerport, verzió</td>
+</tr>
+<tr class="odd">
 <th data-quarto-table-cell-role="th"><code>dockerfilePath; containerAppName; resourceGroup</code></th>
 <td>A tanult Container Apps deploy lépés bemenetei</td>
 </tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>GitHub Actions: on; jobs; steps; uses; run; with</code></th>
+<td>Workflow részei; YAML</td>
+</tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th"><code>GitHub Actions / revision / image tag</code></th>
-<td>Futás, telepített verzió, konténerkép címkéje</td>
+<th data-quarto-table-cell-role="th"><code>secrets; github.sha; image tag</code></th>
+<td>Titkos hitelesítés; commit SHA címke és verziókövetés</td>
 </tr>
 </tbody>
 </table>
-</div></div>
+</div></section><section class="ex-card" data-ref="B" hidden=""><h2 class="anchored">B – Azure – Windows 11 és fejlesztői VM</h2><div class="ex-sheet"><p class="ex-status">Általános szintaktikai emlékeztető. A nagybetűs helyőrzőket helyettesítsd; a szögletes zárójelek opcionális elemeket jelölnek. Nem minden sor szükséges a feladatsorhoz.</p><h4 class="anchored">Azure PowerShell – előfizetés, erőforrások és VM (1–6. hét)</h4>
+<table class="ex-table caption-top table">
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Connect-AzAccount; Get-AzContext</code></th>
+<td>Bejelentkezés és aktív kontextus</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>Get-AzSubscription</code></th>
+<td>Előfizetések; Name, State, Id</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Set-AzContext -Subscription SUBSCRIPTION</code></th>
+<td>Aktív előfizetés kiválasztása</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>Get-AzResourceGroup [-Name RG]</code></th>
+<td>Erőforráscsoportok; ResourceGroupName, Location</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Get-AzResource -ResourceGroupName RG</code></th>
+<td>Egy csoport erőforrásai; Name, ResourceType, Location</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>Get-AzVM [-ResourceGroupName RG] [-Name VM] [-Status]</code></th>
+<td>VM; Name, Location, ResourceGroupName; Status kapcsolóval energiaállapot is</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Start-AzVM -ResourceGroupName RG -Name VM</code></th>
+<td>VM indítása</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>Stop-AzVM -ResourceGroupName RG -Name VM [-Force]</code></th>
+<td>VM leállítása és felszabadítása; Force: megerősítés nélkül</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Get-AzDisk -ResourceGroupName RG -DiskName DISK</code></th>
+<td>Azure-lemez; DiskSizeGB</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>Get-AzPublicIpAddress -ResourceGroupName RG</code></th>
+<td>Publikus IP-erőforrás; Name, IpAddress</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Get-AzNetworkInterface -ResourceGroupName RG</code></th>
+<td>Hálózati interfészek; Name, IpConfigurations</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>Remove-AzResourceGroup -Name RG</code></th>
+<td>Erőforráscsoport és tartalma törlése (csak szimulációban!)</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Get-Command CMDLET; Get-Help CMDLET</code></th>
+<td>Parancs és súgó (általános emlékeztető)</td>
+</tr>
+</tbody>
+</table>
+<h4 class="anchored">PowerShell – objektumok, pipeline, változók (1–5. hét)</h4>
+<table class="ex-table caption-top table">
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>... | Select-Object MEZŐ1, MEZŐ2</code></th>
+<td>Tulajdonságok kiválasztása</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>... | Select-Object -First N [MEZŐK]; ... | Select-Object -Last N</code></th>
+<td>Első/utolsó N elem</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>... | Select-Object -ExpandProperty MEZŐ</code></th>
+<td>Tulajdonság értékének kibontása</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>... | Where-Object { $_.MEZŐ -eq ÉRTÉK }</code></th>
+<td>Szűrés; $_ az aktuális objektum; -ne, -gt, -lt, -like</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>... | Sort-Object -Property MEZŐ [-Descending]</code></th>
+<td>Növekvő / csökkenő rendezés</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>... | Format-Table [MEZŐK]</code></th>
+<td>Táblázatos megjelenítés</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>$x = PARANCS; $x.MEZŐ</code></th>
+<td>Változó, objektumtulajdonság</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>if (FELTÉTEL) { ... } else { ... }</code></th>
+<td>Elágazás</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Select-Object @{Name="ÚJMEZŐ";Expression={ ... }}</code></th>
+<td>Számított tulajdonság; pl. Status objektumok feldolgozása</td>
+</tr>
+</tbody>
+</table>
+<h4 class="anchored">Windows PowerShell – fájlok és mappák (5. hét)</h4>
+<table class="ex-table caption-top table">
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Get-Location; Set-Location ÚTVONAL</code></th>
+<td>Aktuális mappa / mappaváltás; pwd, cd</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>Get-ChildItem [-Path ÚTVONAL] [-File] [-Directory] [-Recurse] [-Force]</code></th>
+<td>Listázás; Name, Length, FullName; rejtett elemek Force</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>New-Item -Path ÚTVONAL -ItemType Directory</code></th>
+<td>Mappa létrehozása</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>New-Item -Path ÚTVONAL -ItemType File</code></th>
+<td>Üres fájl létrehozása</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Copy-Item -Path FORRÁS -Destination CÉL</code></th>
+<td>Másolás</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>Get-Content ÚTVONAL</code></th>
+<td>Fájl tartalma</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Set-Content -Path ÚTVONAL -Value SZÖVEG</code></th>
+<td>Fájl tartalmának beállítása</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>Get-SmbShare [-Name NÉV]</code></th>
+<td>Megosztások; Name, Path</td>
+</tr>
+</tbody>
+</table>
+<h4 class="anchored">Windows – rendszer és hálózat (2–5. hét)</h4>
+<table class="ex-table caption-top table">
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Get-Process [-Name NÉV]</code></th>
+<td>Folyamatok; Name, Id, WS, CPU, Path, Threads</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>Get-Service [-Name NÉV]</code></th>
+<td>Szolgáltatások; Name, Status; wuauserv: Windows Update, W3SVC: IIS</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Get-CimInstance -ClassName Win32_Processor</code></th>
+<td>CPU; Name, NumberOfCores, NumberOfLogicalProcessors</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>Get-CimInstance -ClassName Win32_ComputerSystem</code></th>
+<td>Memória és számítógép adatai</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Get-Disk [-Number N]</code></th>
+<td>Lemezek; Number, Size</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>Get-Counter SZÁMLÁLÓ</code></th>
+<td>Teljesítményszámláló</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Get-NetIPAddress -AddressFamily IPv4</code></th>
+<td>IPv4-címek</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>Get-NetIPConfiguration</code></th>
+<td>IP, átjáró és DNS konfiguráció</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Resolve-DnsName NÉV</code></th>
+<td>DNS-feloldás</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>Test-NetConnection CÍM -Port PORT</code></th>
+<td>TCP-kapcsolat; TcpTestSucceeded</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Get-WindowsOptionalFeature -Online -FeatureName IIS-WebServerRole</code></th>
+<td>IIS funkció állapota Windows kliensen</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>Get-SmbShare [-Name NÉV]</code></th>
+<td>Megosztás neve és fizikai helye</td>
+</tr>
+</tbody>
+</table>
+<h4 class="anchored">Linux Bash – fájlok, mappák és jogosultságok (6–7. hét)</h4>
+<table class="ex-table caption-top table">
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>pwd; cd MAPPA; ls [-l] [-a]</code></th>
+<td>Aktuális hely, váltás, listázás; -l részletes, -a rejtett elemekkel</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>ls -ld MAPPA</code></th>
+<td>A mappa saját adatai, nem a tartalma</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>mkdir [-p] MAPPA</code></th>
+<td>Mappa létrehozása; -p hiányzó szülőmappák is</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>cp FORRÁS CÉL; cat FÁJL</code></th>
+<td>Másolás; tartalom megjelenítése</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>echo "SZÖVEG" &gt; FÁJL; echo "SZÖVEG" &gt;&gt; FÁJL</code></th>
+<td>Felülírás / hozzáfűzés</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>chmod MÓD FÁJL</code></th>
+<td>Jogok: r=4, w=2, x=1; tulajdonos/csoport/egyéb; pl. 640 = rw-r-----</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>chmod u+x FÁJL; bash -n FÁJL; ./FÁJL</code></th>
+<td>Futtatási jog, szintaxisellenőrzés, futtatás</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>find MAPPA; cmp FÁJL1 FÁJL2</code></th>
+<td>Könyvtárfa, fájlok azonossága</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>~ / $HOME / . / ..</code></th>
+<td>Home, aktuális mappa, szülőmappa</td>
+</tr>
+</tbody>
+</table>
+<h4 class="anchored">Linux – hálózat és SSH (6. hét)</h4>
+<table class="ex-table caption-top table">
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>ssh FELHASZNÁLÓ@IP</code></th>
+<td>SSH-kapcsolat</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>ip -br addr; ip -4 addr show; hostname -I</code></th>
+<td>Interfészek, IPv4-címek, gép IP-címei</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>ip route; ip -4 route</code></th>
+<td>Útvonalak</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>ping -c N CÉL</code></th>
+<td>N ICMP-kérés; sikertelenség nem bizonyít teljes hálózati hibát</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>nslookup NÉV</code></th>
+<td>DNS-feloldás</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>curl -I URL; curl --fail URL</code></th>
+<td>HTTP-fejléc, kérés hibajelzéssel</td>
+</tr>
+</tbody>
+</table>
+<h4 class="anchored">Git és GitHub (7–9. hét)</h4>
+<table class="ex-table caption-top table">
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>git init -b main; git status</code></th>
+<td>Helyi repository, állapot</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>git config --global user.name NÉV; git config --global user.email EMAIL</code></th>
+<td>Szerző beállítása</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>git add FÁJL; git commit -m "ÜZENET"</code></th>
+<td>Staging, commit</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>git diff; git diff --staged</code></th>
+<td>Nem staged / staged eltérések</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>git log --oneline; git log --all --oneline --graph</code></th>
+<td>Commitelőzmények</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>git switch -c ÁG; git switch ÁG; git branch -v</code></th>
+<td>Ág létrehozása/váltása/listázása</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>git merge ÁG</code></th>
+<td>Ág beolvasztása; konfliktus után javítás, add, commit</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>git remote add origin URL; git remote -v</code></th>
+<td>Távoli repository beállítása, listázása</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>git clone URL; git fetch origin; git pull</code></th>
+<td>Klónozás; letöltés integrálás nélkül; letöltés és integrálás</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>git push [-u] origin ÁG; git push origin HELYI:TÁVOLI</code></th>
+<td>Feltöltés; upstream beállítása; eltérő távoli ágnév</td>
+</tr>
+</tbody>
+</table>
+<h4 class="anchored">Docker és Docker Compose (8–9., 11. hét)</h4>
+<table class="ex-table caption-top table">
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>docker run [--rm] [-d] [--name NÉV] [-p HOST:CONTAINER] IMAGE</code></th>
+<td>Konténer indítása; háttér, név, port; --rm automatikus törlés kilépéskor</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>docker ps [-a]; docker images</code></th>
+<td>Konténerek és image-ek</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>docker stop NÉV; docker rm NÉV; docker rmi IMAGE</code></th>
+<td>Leállítás, konténer- és image-törlés</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>docker build -t NÉV:TAG KONTEXTUS</code></th>
+<td>Image építés; . = aktuális könyvtár mint build context</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>docker tag FORRÁS:TAG FELHASZNÁLÓ/REPO:TAG; docker push IMAGE</code></th>
+<td>Registry-címkézés, feltöltés</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>docker login; docker pull IMAGE</code></th>
+<td>Hitelesítés, image letöltése</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>docker logs NÉV; docker exec NÉV PARANCS</code></th>
+<td>Napló, parancs a futó konténerben</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>docker network create NÉV; docker network ls</code></th>
+<td>Konténerhálózat létrehozása/listázása</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>docker volume create NÉV; docker volume ls</code></th>
+<td>Tartós tároló létrehozása/listázása</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>docker run --network HÁLÓ -v VOLUME:/CÉL [-e KULCS=ÉRTÉK] IMAGE [PARANCS]</code></th>
+<td>Hálózat, volume, környezeti változó, indítási parancs</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>FROM; COPY; WORKDIR; RUN; EXPOSE; CMD</code></th>
+<td>Dockerfile alaputasításai; EXPOSE nem publikál host portot</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>docker compose config; docker compose up [-d]</code></th>
+<td>Konfiguráció ellenőrzése és indítás</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>docker compose ps; docker compose logs</code></th>
+<td>Projekt állapota, naplók</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>docker compose down; docker compose down -v</code></th>
+<td>Leállítás és projekt-erőforrások eltávolítása; -v a kapcsolódó volume-okat is törölheti</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>services: app: image: IMAGE ports: - "HOST:CONTAINER"</code></th>
+<td>YAML: behúzás; host port balra, konténerport jobbra; named volumes a volumes részben</td>
+</tr>
+</tbody>
+</table>
+<h4 class="anchored">Hálózat és biztonság (4–6., 10. hét)</h4>
+<table class="ex-table caption-top table">
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>SSH 22 · RDP 3389 · HTTP 80 · HTTPS 443 · SMB 445</code></th>
+<td>Szokásos TCP-portok</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>IPv4/32; 0.0.0.0/0</code></th>
+<td>Egy IPv4-cím / minden IPv4-cím</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>NSG: Source, Source port, Destination, Destination port, Protocol, Direction, Action, Priority</code></th>
+<td>Azure szabály; kisebb prioritásszám előbb; NIC/subnet hatókör</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>Security Group: inbound/outbound, type, protocol, port range, source CIDR</code></th>
+<td>AWS állapottartó engedélyező szabályok</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Test-NetConnection CÍM -Port PORT</code></th>
+<td>TCP-elérhetőség (Windows kliens); nem igazolja az alkalmazás/bejelentkezés sikerét</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>curl -I URL</code></th>
+<td>HTTP-válasz fejléce, státuszkód; helyi és külső teszt különbözik</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>DNS / IP / TCP / HTTP</code></th>
+<td>Névfeloldás, hálózati címzés, kapcsolat, alkalmazásréteg</td>
+</tr>
+</tbody>
+</table>
+<h4 class="anchored">Azure Container Apps és CI/CD (9. hét)</h4>
+<table class="ex-table caption-top table">
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Git push; workflow; build/test; registry; deploy; ellenőrzés</code></th>
+<td>CI: integráció és tesztelés; CD: kiadás/telepítés</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>Container Apps environment; container app; ingress; target port; revision</code></th>
+<td>Környezet, alkalmazás, külső elérés, konténerport, verzió</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>dockerfilePath; containerAppName; resourceGroup</code></th>
+<td>A tanult Container Apps deploy lépés bemenetei</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>GitHub Actions: on; jobs; steps; uses; run; with</code></th>
+<td>Workflow részei; YAML</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>secrets; github.sha; image tag</code></th>
+<td>Titkos hitelesítés; commit SHA címke és verziókövetés</td>
+</tr>
+</tbody>
+</table>
+</div></section><section class="ex-card" data-ref="C" hidden=""><h2 class="anchored">C – Azure – Windows Server 2025 és IIS</h2><div class="ex-sheet"><p class="ex-status">Általános szintaktikai emlékeztető. A nagybetűs helyőrzőket helyettesítsd; a szögletes zárójelek opcionális elemeket jelölnek. Nem minden sor szükséges a feladatsorhoz.</p><h4 class="anchored">Azure PowerShell – előfizetés, erőforrások és VM (1–6. hét)</h4>
+<table class="ex-table caption-top table">
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Connect-AzAccount; Get-AzContext</code></th>
+<td>Bejelentkezés és aktív kontextus</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>Get-AzSubscription</code></th>
+<td>Előfizetések; Name, State, Id</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Set-AzContext -Subscription SUBSCRIPTION</code></th>
+<td>Aktív előfizetés kiválasztása</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>Get-AzResourceGroup [-Name RG]</code></th>
+<td>Erőforráscsoportok; ResourceGroupName, Location</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Get-AzResource -ResourceGroupName RG</code></th>
+<td>Egy csoport erőforrásai; Name, ResourceType, Location</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>Get-AzVM [-ResourceGroupName RG] [-Name VM] [-Status]</code></th>
+<td>VM; Name, Location, ResourceGroupName; Status kapcsolóval energiaállapot is</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Start-AzVM -ResourceGroupName RG -Name VM</code></th>
+<td>VM indítása</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>Stop-AzVM -ResourceGroupName RG -Name VM [-Force]</code></th>
+<td>VM leállítása és felszabadítása; Force: megerősítés nélkül</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Get-AzDisk -ResourceGroupName RG -DiskName DISK</code></th>
+<td>Azure-lemez; DiskSizeGB</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>Get-AzPublicIpAddress -ResourceGroupName RG</code></th>
+<td>Publikus IP-erőforrás; Name, IpAddress</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Get-AzNetworkInterface -ResourceGroupName RG</code></th>
+<td>Hálózati interfészek; Name, IpConfigurations</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>Remove-AzResourceGroup -Name RG</code></th>
+<td>Erőforráscsoport és tartalma törlése (csak szimulációban!)</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Get-Command CMDLET; Get-Help CMDLET</code></th>
+<td>Parancs és súgó (általános emlékeztető)</td>
+</tr>
+</tbody>
+</table>
+<h4 class="anchored">PowerShell – objektumok, pipeline, változók (1–5. hét)</h4>
+<table class="ex-table caption-top table">
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>... | Select-Object MEZŐ1, MEZŐ2</code></th>
+<td>Tulajdonságok kiválasztása</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>... | Select-Object -First N [MEZŐK]; ... | Select-Object -Last N</code></th>
+<td>Első/utolsó N elem</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>... | Select-Object -ExpandProperty MEZŐ</code></th>
+<td>Tulajdonság értékének kibontása</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>... | Where-Object { $_.MEZŐ -eq ÉRTÉK }</code></th>
+<td>Szűrés; $_ az aktuális objektum; -ne, -gt, -lt, -like</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>... | Sort-Object -Property MEZŐ [-Descending]</code></th>
+<td>Növekvő / csökkenő rendezés</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>... | Format-Table [MEZŐK]</code></th>
+<td>Táblázatos megjelenítés</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>$x = PARANCS; $x.MEZŐ</code></th>
+<td>Változó, objektumtulajdonság</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>if (FELTÉTEL) { ... } else { ... }</code></th>
+<td>Elágazás</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Select-Object @{Name="ÚJMEZŐ";Expression={ ... }}</code></th>
+<td>Számított tulajdonság; pl. Status objektumok feldolgozása</td>
+</tr>
+</tbody>
+</table>
+<h4 class="anchored">Windows PowerShell – fájlok és mappák (5. hét)</h4>
+<table class="ex-table caption-top table">
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Get-Location; Set-Location ÚTVONAL</code></th>
+<td>Aktuális mappa / mappaváltás; pwd, cd</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>Get-ChildItem [-Path ÚTVONAL] [-File] [-Directory] [-Recurse] [-Force]</code></th>
+<td>Listázás; Name, Length, FullName; rejtett elemek Force</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>New-Item -Path ÚTVONAL -ItemType Directory</code></th>
+<td>Mappa létrehozása</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>New-Item -Path ÚTVONAL -ItemType File</code></th>
+<td>Üres fájl létrehozása</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Copy-Item -Path FORRÁS -Destination CÉL</code></th>
+<td>Másolás</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>Get-Content ÚTVONAL</code></th>
+<td>Fájl tartalma</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Set-Content -Path ÚTVONAL -Value SZÖVEG</code></th>
+<td>Fájl tartalmának beállítása</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>Get-SmbShare [-Name NÉV]</code></th>
+<td>Megosztások; Name, Path</td>
+</tr>
+</tbody>
+</table>
+<h4 class="anchored">Windows – rendszer és hálózat (2–5. hét)</h4>
+<table class="ex-table caption-top table">
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Get-Process [-Name NÉV]</code></th>
+<td>Folyamatok; Name, Id, WS, CPU, Path, Threads</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>Get-Service [-Name NÉV]</code></th>
+<td>Szolgáltatások; Name, Status; wuauserv: Windows Update, W3SVC: IIS</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Get-CimInstance -ClassName Win32_Processor</code></th>
+<td>CPU; Name, NumberOfCores, NumberOfLogicalProcessors</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>Get-CimInstance -ClassName Win32_ComputerSystem</code></th>
+<td>Memória és számítógép adatai</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Get-Disk [-Number N]</code></th>
+<td>Lemezek; Number, Size</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>Get-Counter SZÁMLÁLÓ</code></th>
+<td>Teljesítményszámláló</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Get-NetIPAddress -AddressFamily IPv4</code></th>
+<td>IPv4-címek</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>Get-NetIPConfiguration</code></th>
+<td>IP, átjáró és DNS konfiguráció</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Resolve-DnsName NÉV</code></th>
+<td>DNS-feloldás</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>Test-NetConnection CÍM -Port PORT</code></th>
+<td>TCP-kapcsolat; TcpTestSucceeded</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Get-WindowsOptionalFeature -Online -FeatureName IIS-WebServerRole</code></th>
+<td>IIS funkció állapota Windows kliensen</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>Get-SmbShare [-Name NÉV]</code></th>
+<td>Megosztás neve és fizikai helye</td>
+</tr>
+</tbody>
+</table>
+<h4 class="anchored">Windows Server – szerepkörök, szolgáltatások (5. hét)</h4>
+<table class="ex-table caption-top table">
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Server Manager → Add Roles and Features</code></th>
+<td>File Server vagy Web Server (IIS) szerepkör</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>New Share Wizard / SMB Share</code></th>
+<td>Megosztás, hozzáférési jog, fizikai mappa</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>IIS Manager → Sites / Bindings</code></th>
+<td>Webhely, fizikai útvonal, IP/port, host name</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>Windows Defender Firewall → Inbound Rules</code></th>
+<td>Helyi tűzfal; protokoll, Local port, Allow/Block</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Azure NSG + Windows tűzfal</code></th>
+<td>Két külön szabályréteg; SMB 445-öt ne nyiss az internet felé</td>
+</tr>
+</tbody>
+</table>
+<h4 class="anchored">Linux Bash – fájlok, mappák és jogosultságok (6–7. hét)</h4>
+<table class="ex-table caption-top table">
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>pwd; cd MAPPA; ls [-l] [-a]</code></th>
+<td>Aktuális hely, váltás, listázás; -l részletes, -a rejtett elemekkel</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>ls -ld MAPPA</code></th>
+<td>A mappa saját adatai, nem a tartalma</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>mkdir [-p] MAPPA</code></th>
+<td>Mappa létrehozása; -p hiányzó szülőmappák is</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>cp FORRÁS CÉL; cat FÁJL</code></th>
+<td>Másolás; tartalom megjelenítése</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>echo "SZÖVEG" &gt; FÁJL; echo "SZÖVEG" &gt;&gt; FÁJL</code></th>
+<td>Felülírás / hozzáfűzés</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>chmod MÓD FÁJL</code></th>
+<td>Jogok: r=4, w=2, x=1; tulajdonos/csoport/egyéb; pl. 640 = rw-r-----</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>chmod u+x FÁJL; bash -n FÁJL; ./FÁJL</code></th>
+<td>Futtatási jog, szintaxisellenőrzés, futtatás</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>find MAPPA; cmp FÁJL1 FÁJL2</code></th>
+<td>Könyvtárfa, fájlok azonossága</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>~ / $HOME / . / ..</code></th>
+<td>Home, aktuális mappa, szülőmappa</td>
+</tr>
+</tbody>
+</table>
+<h4 class="anchored">Linux – hálózat és SSH (6. hét)</h4>
+<table class="ex-table caption-top table">
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>ssh FELHASZNÁLÓ@IP</code></th>
+<td>SSH-kapcsolat</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>ip -br addr; ip -4 addr show; hostname -I</code></th>
+<td>Interfészek, IPv4-címek, gép IP-címei</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>ip route; ip -4 route</code></th>
+<td>Útvonalak</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>ping -c N CÉL</code></th>
+<td>N ICMP-kérés; sikertelenség nem bizonyít teljes hálózati hibát</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>nslookup NÉV</code></th>
+<td>DNS-feloldás</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>curl -I URL; curl --fail URL</code></th>
+<td>HTTP-fejléc, kérés hibajelzéssel</td>
+</tr>
+</tbody>
+</table>
+<h4 class="anchored">Git és GitHub (7–9. hét)</h4>
+<table class="ex-table caption-top table">
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>git init -b main; git status</code></th>
+<td>Helyi repository, állapot</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>git config --global user.name NÉV; git config --global user.email EMAIL</code></th>
+<td>Szerző beállítása</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>git add FÁJL; git commit -m "ÜZENET"</code></th>
+<td>Staging, commit</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>git diff; git diff --staged</code></th>
+<td>Nem staged / staged eltérések</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>git log --oneline; git log --all --oneline --graph</code></th>
+<td>Commitelőzmények</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>git switch -c ÁG; git switch ÁG; git branch -v</code></th>
+<td>Ág létrehozása/váltása/listázása</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>git merge ÁG</code></th>
+<td>Ág beolvasztása; konfliktus után javítás, add, commit</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>git remote add origin URL; git remote -v</code></th>
+<td>Távoli repository beállítása, listázása</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>git clone URL; git fetch origin; git pull</code></th>
+<td>Klónozás; letöltés integrálás nélkül; letöltés és integrálás</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>git push [-u] origin ÁG; git push origin HELYI:TÁVOLI</code></th>
+<td>Feltöltés; upstream beállítása; eltérő távoli ágnév</td>
+</tr>
+</tbody>
+</table>
+<h4 class="anchored">Docker és Docker Compose (8–9., 11. hét)</h4>
+<table class="ex-table caption-top table">
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>docker run [--rm] [-d] [--name NÉV] [-p HOST:CONTAINER] IMAGE</code></th>
+<td>Konténer indítása; háttér, név, port; --rm automatikus törlés kilépéskor</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>docker ps [-a]; docker images</code></th>
+<td>Konténerek és image-ek</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>docker stop NÉV; docker rm NÉV; docker rmi IMAGE</code></th>
+<td>Leállítás, konténer- és image-törlés</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>docker build -t NÉV:TAG KONTEXTUS</code></th>
+<td>Image építés; . = aktuális könyvtár mint build context</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>docker tag FORRÁS:TAG FELHASZNÁLÓ/REPO:TAG; docker push IMAGE</code></th>
+<td>Registry-címkézés, feltöltés</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>docker login; docker pull IMAGE</code></th>
+<td>Hitelesítés, image letöltése</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>docker logs NÉV; docker exec NÉV PARANCS</code></th>
+<td>Napló, parancs a futó konténerben</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>docker network create NÉV; docker network ls</code></th>
+<td>Konténerhálózat létrehozása/listázása</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>docker volume create NÉV; docker volume ls</code></th>
+<td>Tartós tároló létrehozása/listázása</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>docker run --network HÁLÓ -v VOLUME:/CÉL [-e KULCS=ÉRTÉK] IMAGE [PARANCS]</code></th>
+<td>Hálózat, volume, környezeti változó, indítási parancs</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>FROM; COPY; WORKDIR; RUN; EXPOSE; CMD</code></th>
+<td>Dockerfile alaputasításai; EXPOSE nem publikál host portot</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>docker compose config; docker compose up [-d]</code></th>
+<td>Konfiguráció ellenőrzése és indítás</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>docker compose ps; docker compose logs</code></th>
+<td>Projekt állapota, naplók</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>docker compose down; docker compose down -v</code></th>
+<td>Leállítás és projekt-erőforrások eltávolítása; -v a kapcsolódó volume-okat is törölheti</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>services: app: image: IMAGE ports: - "HOST:CONTAINER"</code></th>
+<td>YAML: behúzás; host port balra, konténerport jobbra; named volumes a volumes részben</td>
+</tr>
+</tbody>
+</table>
+<h4 class="anchored">Hálózat és biztonság (4–6., 10. hét)</h4>
+<table class="ex-table caption-top table">
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>SSH 22 · RDP 3389 · HTTP 80 · HTTPS 443 · SMB 445</code></th>
+<td>Szokásos TCP-portok</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>IPv4/32; 0.0.0.0/0</code></th>
+<td>Egy IPv4-cím / minden IPv4-cím</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>NSG: Source, Source port, Destination, Destination port, Protocol, Direction, Action, Priority</code></th>
+<td>Azure szabály; kisebb prioritásszám előbb; NIC/subnet hatókör</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>Security Group: inbound/outbound, type, protocol, port range, source CIDR</code></th>
+<td>AWS állapottartó engedélyező szabályok</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Test-NetConnection CÍM -Port PORT</code></th>
+<td>TCP-elérhetőség (Windows kliens); nem igazolja az alkalmazás/bejelentkezés sikerét</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>curl -I URL</code></th>
+<td>HTTP-válasz fejléce, státuszkód; helyi és külső teszt különbözik</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>DNS / IP / TCP / HTTP</code></th>
+<td>Névfeloldás, hálózati címzés, kapcsolat, alkalmazásréteg</td>
+</tr>
+</tbody>
+</table>
+<h4 class="anchored">Azure Container Apps és CI/CD (9. hét)</h4>
+<table class="ex-table caption-top table">
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Git push; workflow; build/test; registry; deploy; ellenőrzés</code></th>
+<td>CI: integráció és tesztelés; CD: kiadás/telepítés</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>Container Apps environment; container app; ingress; target port; revision</code></th>
+<td>Környezet, alkalmazás, külső elérés, konténerport, verzió</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>dockerfilePath; containerAppName; resourceGroup</code></th>
+<td>A tanult Container Apps deploy lépés bemenetei</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>GitHub Actions: on; jobs; steps; uses; run; with</code></th>
+<td>Workflow részei; YAML</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>secrets; github.sha; image tag</code></th>
+<td>Titkos hitelesítés; commit SHA címke és verziókövetés</td>
+</tr>
+</tbody>
+</table>
+</div></section><section class="ex-card" data-ref="D" hidden=""><h2 class="anchored">D – AWS – EC2 Linux és konténerek</h2><div class="ex-sheet"><p class="ex-status">Általános szintaktikai emlékeztető. A nagybetűs helyőrzőket helyettesítsd; a szögletes zárójelek opcionális elemeket jelölnek. Nem minden sor szükséges a feladatsorhoz.</p><h4 class="anchored">Linux Bash – fájlok, mappák és jogosultságok (6–7. hét)</h4>
+<table class="ex-table caption-top table">
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>pwd; cd MAPPA; ls [-l] [-a]</code></th>
+<td>Aktuális hely, váltás, listázás; -l részletes, -a rejtett elemekkel</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>ls -ld MAPPA</code></th>
+<td>A mappa saját adatai, nem a tartalma</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>mkdir [-p] MAPPA</code></th>
+<td>Mappa létrehozása; -p hiányzó szülőmappák is</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>cp FORRÁS CÉL; cat FÁJL</code></th>
+<td>Másolás; tartalom megjelenítése</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>echo "SZÖVEG" &gt; FÁJL; echo "SZÖVEG" &gt;&gt; FÁJL</code></th>
+<td>Felülírás / hozzáfűzés</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>chmod MÓD FÁJL</code></th>
+<td>Jogok: r=4, w=2, x=1; tulajdonos/csoport/egyéb; pl. 640 = rw-r-----</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>chmod u+x FÁJL; bash -n FÁJL; ./FÁJL</code></th>
+<td>Futtatási jog, szintaxisellenőrzés, futtatás</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>find MAPPA; cmp FÁJL1 FÁJL2</code></th>
+<td>Könyvtárfa, fájlok azonossága</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>~ / $HOME / . / ..</code></th>
+<td>Home, aktuális mappa, szülőmappa</td>
+</tr>
+</tbody>
+</table>
+<h4 class="anchored">Linux – szövegfeldolgozás és rendszerfigyelés (6–7. hét)</h4>
+<table class="ex-table caption-top table">
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>tail -n N FÁJL; tail -n +N FÁJL</code></th>
+<td>Utolsó N sor / N. sortól a végéig</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>cut -d';' -fN FÁJL</code></th>
+<td>Pontosvesszővel elválasztott N. mező</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>wc -l</code></th>
+<td>Sorok száma</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>awk -F';' 'NR&gt;1 {print $N}' FÁJL</code></th>
+<td>Fejléc után az N. mező; N helyére oszlopszám</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>awk -F';' 'NR&gt;1 {s+=$N} END {print s}' FÁJL</code></th>
+<td>Numerikus oszlop összegzése fejléc nélkül</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>grep MINTA FÁJL; tr -d '%'</code></th>
+<td>Szövegszűrés, százalékjel eltávolítása</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>hostname; whoami; date</code></th>
+<td>Gépnév, bejelentkezett felhasználó, dátum</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>uptime -p; df -P /; free -m; free -h</code></th>
+<td>Üzemidő, gyökérfájlrendszer, memória MiB-ban / olvasható formában</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>v=$(PARANCS); echo "$v"; printf</code></th>
+<td>Parancshelyettesítés, változó kiírása</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>if [[ ... ]]; then ...; else ...; fi</code></th>
+<td>Elágazás, -gt/-lt/-eq egész számokra</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>for i in ...; do ...; done; while ...; do ...; done</code></th>
+<td>Ciklus, sleep N másodperc</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>while IFS=';' read -r a b c; do ...; done</code></th>
+<td>Pontosvesszős sorok feldolgozása</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>$1; $2; ${1:-3}; exit 1</code></th>
+<td>Paraméterek, alapérték, hibakód</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>crontab -e; crontab -l</code></th>
+<td>Ütemezés szerkesztése/listázása</td>
+</tr>
+</tbody>
+</table>
+<h4 class="anchored">Linux – hálózat és SSH (6. hét)</h4>
+<table class="ex-table caption-top table">
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>ssh FELHASZNÁLÓ@IP</code></th>
+<td>SSH-kapcsolat</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>ip -br addr; ip -4 addr show; hostname -I</code></th>
+<td>Interfészek, IPv4-címek, gép IP-címei</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>ip route; ip -4 route</code></th>
+<td>Útvonalak</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>ping -c N CÉL</code></th>
+<td>N ICMP-kérés; sikertelenség nem bizonyít teljes hálózati hibát</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>nslookup NÉV</code></th>
+<td>DNS-feloldás</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>curl -I URL; curl --fail URL</code></th>
+<td>HTTP-fejléc, kérés hibajelzéssel</td>
+</tr>
+</tbody>
+</table>
+<h4 class="anchored">Git és GitHub (7–9. hét)</h4>
+<table class="ex-table caption-top table">
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>git init -b main; git status</code></th>
+<td>Helyi repository, állapot</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>git config --global user.name NÉV; git config --global user.email EMAIL</code></th>
+<td>Szerző beállítása</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>git add FÁJL; git commit -m "ÜZENET"</code></th>
+<td>Staging, commit</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>git diff; git diff --staged</code></th>
+<td>Nem staged / staged eltérések</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>git log --oneline; git log --all --oneline --graph</code></th>
+<td>Commitelőzmények</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>git switch -c ÁG; git switch ÁG; git branch -v</code></th>
+<td>Ág létrehozása/váltása/listázása</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>git merge ÁG</code></th>
+<td>Ág beolvasztása; konfliktus után javítás, add, commit</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>git remote add origin URL; git remote -v</code></th>
+<td>Távoli repository beállítása, listázása</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>git clone URL; git fetch origin; git pull</code></th>
+<td>Klónozás; letöltés integrálás nélkül; letöltés és integrálás</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>git push [-u] origin ÁG; git push origin HELYI:TÁVOLI</code></th>
+<td>Feltöltés; upstream beállítása; eltérő távoli ágnév</td>
+</tr>
+</tbody>
+</table>
+<h4 class="anchored">Docker és Docker Compose (8–9., 11. hét)</h4>
+<table class="ex-table caption-top table">
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>docker run [--rm] [-d] [--name NÉV] [-p HOST:CONTAINER] IMAGE</code></th>
+<td>Konténer indítása; háttér, név, port; --rm automatikus törlés kilépéskor</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>docker ps [-a]; docker images</code></th>
+<td>Konténerek és image-ek</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>docker stop NÉV; docker rm NÉV; docker rmi IMAGE</code></th>
+<td>Leállítás, konténer- és image-törlés</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>docker build -t NÉV:TAG KONTEXTUS</code></th>
+<td>Image építés; . = aktuális könyvtár mint build context</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>docker tag FORRÁS:TAG FELHASZNÁLÓ/REPO:TAG; docker push IMAGE</code></th>
+<td>Registry-címkézés, feltöltés</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>docker login; docker pull IMAGE</code></th>
+<td>Hitelesítés, image letöltése</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>docker logs NÉV; docker exec NÉV PARANCS</code></th>
+<td>Napló, parancs a futó konténerben</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>docker network create NÉV; docker network ls</code></th>
+<td>Konténerhálózat létrehozása/listázása</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>docker volume create NÉV; docker volume ls</code></th>
+<td>Tartós tároló létrehozása/listázása</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>docker run --network HÁLÓ -v VOLUME:/CÉL [-e KULCS=ÉRTÉK] IMAGE [PARANCS]</code></th>
+<td>Hálózat, volume, környezeti változó, indítási parancs</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>FROM; COPY; WORKDIR; RUN; EXPOSE; CMD</code></th>
+<td>Dockerfile alaputasításai; EXPOSE nem publikál host portot</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>docker compose config; docker compose up [-d]</code></th>
+<td>Konfiguráció ellenőrzése és indítás</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>docker compose ps; docker compose logs</code></th>
+<td>Projekt állapota, naplók</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>docker compose down; docker compose down -v</code></th>
+<td>Leállítás és projekt-erőforrások eltávolítása; -v a kapcsolódó volume-okat is törölheti</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>services: app: image: IMAGE ports: - "HOST:CONTAINER"</code></th>
+<td>YAML: behúzás; host port balra, konténerport jobbra; named volumes a volumes részben</td>
+</tr>
+</tbody>
+</table>
+<h4 class="anchored">Hálózat és biztonság (4–6., 10. hét)</h4>
+<table class="ex-table caption-top table">
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>SSH 22 · RDP 3389 · HTTP 80 · HTTPS 443 · SMB 445</code></th>
+<td>Szokásos TCP-portok</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>IPv4/32; 0.0.0.0/0</code></th>
+<td>Egy IPv4-cím / minden IPv4-cím</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>NSG: Source, Source port, Destination, Destination port, Protocol, Direction, Action, Priority</code></th>
+<td>Azure szabály; kisebb prioritásszám előbb; NIC/subnet hatókör</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>Security Group: inbound/outbound, type, protocol, port range, source CIDR</code></th>
+<td>AWS állapottartó engedélyező szabályok</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Test-NetConnection CÍM -Port PORT</code></th>
+<td>TCP-elérhetőség (Windows kliens); nem igazolja az alkalmazás/bejelentkezés sikerét</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>curl -I URL</code></th>
+<td>HTTP-válasz fejléce, státuszkód; helyi és külső teszt különbözik</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>DNS / IP / TCP / HTTP</code></th>
+<td>Névfeloldás, hálózati címzés, kapcsolat, alkalmazásréteg</td>
+</tr>
+</tbody>
+</table>
+<h4 class="anchored">Azure Container Apps és CI/CD (9. hét)</h4>
+<table class="ex-table caption-top table">
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>Git push; workflow; build/test; registry; deploy; ellenőrzés</code></th>
+<td>CI: integráció és tesztelés; CD: kiadás/telepítés</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>Container Apps environment; container app; ingress; target port; revision</code></th>
+<td>Környezet, alkalmazás, külső elérés, konténerport, verzió</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>dockerfilePath; containerAppName; resourceGroup</code></th>
+<td>A tanult Container Apps deploy lépés bemenetei</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>GitHub Actions: on; jobs; steps; uses; run; with</code></th>
+<td>Workflow részei; YAML</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>secrets; github.sha; image tag</code></th>
+<td>Titkos hitelesítés; commit SHA címke és verziókövetés</td>
+</tr>
+</tbody>
+</table>
+<h4 class="anchored">AWS – CLI és alaparchitektúra (10–11. hét)</h4>
+<table class="ex-table caption-top table">
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>aws ec2 describe-instances --region RÉGIÓ [--query KIFEJEZÉS] --output table</code></th>
+<td>EC2-példányok; Reservations[].Instances[]; InstanceId, InstanceType, State.Name, PrivateIpAddress</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>aws ec2 describe-vpcs --region RÉGIÓ [--query KIFEJEZÉS] --output table</code></th>
+<td>VPC-k; Vpcs[]; VpcId, CidrBlock</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>--query 'TÖMB[].{CÍMKE:TULAJDONSÁG,...}'</code></th>
+<td>JMESPath kivetítés; alias és valódi tulajdonság</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>aws s3 ls</code></th>
+<td>S3 bucketek listája</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>VPC; subnet; route table; Internet Gateway; NAT Gateway</code></th>
+<td>Virtuális hálózat, alhálózat, útvonalak, internetkapcsolat, kimenő NAT</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>EC2; EBS; S3; IAM; VPC; RDS; Lambda</code></th>
+<td>Virtuális gép; blokkos tároló; objektumtároló; jogosultság; hálózat; kezelt relációs DB; függvény</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th"><code>EC2 state; instance type; monitoring; termination protection</code></th>
+<td>Állapot, gépméret, megfigyelés, törlés elleni védelem</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"><code>CodeCommit; CodePipeline; S3</code></th>
+<td>Forráskód-tároló, automatizált folyamat, objektumtároló (11. heti laborkörnyezet)</td>
+</tr>
+</tbody>
+</table>
+</div></section></div><script>(()=>{const sel=document.getElementById("sheet-select");const show=()=>{document.querySelectorAll("[data-ref]").forEach(s=>s.hidden=s.dataset.ref!==sel.value);};const h=location.hash.slice(1);if(["A","B","C","D"].includes(h))sel.value=h;sel.addEventListener("change",()=>{history.replaceState(null,"","#"+sel.value);show();});window.addEventListener("hashchange",()=>{const v=location.hash.slice(1);if(["A","B","C","D"].includes(v)){sel.value=v;show();}});show();})();</script>
 
 
 

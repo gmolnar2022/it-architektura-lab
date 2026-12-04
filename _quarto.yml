@@ -18,6 +18,7 @@ project:
     - teacher/*.js
     - teacher/*.css
     - teacher/modules/**
+    - weeks/week12/pdf/*.pdf
 
 website:
   title: "IT Architektúra – Gyakorlatok"

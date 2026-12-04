@@ -1,0 +1,47 @@
+{
+  "neptun": "ABC123",
+  "duration": 1800,
+  "vmName": "exam-abc123",
+  "marker": "EXAM-FC1A3F12",
+  "precheck": null,
+  "subscription": null,
+  "startedAt": null,
+  "deadline": null,
+  "closed": false,
+  "active": null,
+  "jobs": [],
+  "tasks": [
+    {
+      "id": "vm",
+      "title": "Debian 12 virtuális gép",
+      "points": 10,
+      "depends": [],
+      "attempts": [],
+      "draft": "",
+      "openedAt": null
+    },
+    {
+      "id": "nsg",
+      "title": "NSG szabály",
+      "points": 10,
+      "depends": [
+        "vm"
+      ],
+      "attempts": [],
+      "draft": "",
+      "openedAt": null
+    },
+    {
+      "id": "web",
+      "title": "Webkiszolgáló",
+      "points": 10,
+      "depends": [
+        "vm",
+        "nsg"
+      ],
+      "attempts": [],
+      "draft": "",
+      "openedAt": null
+    }
+  ]
+}

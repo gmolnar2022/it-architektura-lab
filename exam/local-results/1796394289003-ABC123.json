@@ -1,0 +1,269 @@
+{
+  "neptun": "ABC123",
+  "duration": 1800,
+  "vmName": "exam-abc123",
+  "marker": "EXAM-DD7B7D27",
+  "precheck": {
+    "status": "pass",
+    "vmCount": 0
+  },
+  "subscription": "caab41a0-c949-42f4-97cf-6073509984e5",
+  "startedAt": 1796394627779,
+  "deadline": 1796396427779,
+  "closed": true,
+  "active": null,
+  "jobs": [
+    {
+      "id": "9c89d7e1-03da-40e2-9e75-5f12ce3c83e6",
+      "kind": "precheck",
+      "attempt": null,
+      "status": "complete",
+      "createdAt": 1796394387850,
+      "evidence": {
+        "vmCount": 1,
+        "subscription": "caab41a0-c949-42f4-97cf-6073509984e5"
+      },
+      "finishedAt": 1796394389917
+    },
+    {
+      "id": "6999a08c-60a2-47c2-b90b-9b99db2acc30",
+      "kind": "precheck",
+      "attempt": null,
+      "status": "complete",
+      "createdAt": 1796394622515,
+      "evidence": {
+        "vmCount": 0,
+        "subscription": "caab41a0-c949-42f4-97cf-6073509984e5"
+      },
+      "finishedAt": 1796394623590
+    },
+    {
+      "id": "885a5eee-b976-49f2-8609-0ee7b8afcca2",
+      "kind": "vm",
+      "attempt": 1,
+      "status": "complete",
+      "createdAt": 1796394916149,
+      "evidence": {
+        "found": false,
+        "rules": [],
+        "subscription": "caab41a0-c949-42f4-97cf-6073509984e5"
+      },
+      "finishedAt": 1796394918472
+    },
+    {
+      "id": "37448296-e7f1-4468-aba1-60d854e2943e",
+      "kind": "vm",
+      "attempt": 2,
+      "status": "complete",
+      "createdAt": 1796394984813,
+      "evidence": {
+        "powerState": "PowerState/running",
+        "found": true,
+        "publisher": "debian",
+        "sku": "12-gen2",
+        "subscription": "caab41a0-c949-42f4-97cf-6073509984e5",
+        "name": "exam-abc123",
+        "offer": "debian-12"
+      },
+      "finishedAt": 1796394987624
+    },
+    {
+      "id": "d6d3af32-d19d-4bdb-a398-c75c1a085069",
+      "kind": "nsg",
+      "attempt": 1,
+      "status": "complete",
+      "createdAt": 1796395041087,
+      "evidence": {
+        "found": true,
+        "nsg": "exam-abc123-nsg",
+        "rules": [
+          {
+            "name": "SSH",
+            "sources": [
+              "*"
+            ],
+            "priority": 300,
+            "direction": "Inbound",
+            "protocol": "Tcp",
+            "ports": [
+              "22"
+            ],
+            "access": "Allow"
+          },
+          {
+            "name": "k",
+            "sources": [
+              "62.201.109.121"
+            ],
+            "priority": 310,
+            "direction": "Inbound",
+            "protocol": "*",
+            "ports": [
+              "8080"
+            ],
+            "access": "Allow"
+          }
+        ],
+        "subscription": "caab41a0-c949-42f4-97cf-6073509984e5"
+      },
+      "finishedAt": 1796395056789
+    },
+    {
+      "id": "3421aaec-7a9a-481c-982a-bdafd38cb2df",
+      "kind": "web",
+      "attempt": 1,
+      "status": "complete",
+      "createdAt": 1796395524484,
+      "evidence": {
+        "body": "EXAM-DD7B7D27\n",
+        "httpStatus": 200,
+        "subscription": "caab41a0-c949-42f4-97cf-6073509984e5"
+      },
+      "finishedAt": 1796395528284
+    }
+  ],
+  "tasks": [
+    {
+      "id": "vm",
+      "title": "Debian 12 virtuális gép",
+      "points": 10,
+      "depends": [],
+      "attempts": [
+        {
+          "version": 1,
+          "startedAt": 1796394636481,
+          "submittedAt": 1796394916149,
+          "answer": "",
+          "result": {
+            "status": "ready",
+            "score": 0,
+            "max": 10,
+            "checks": [
+              [
+                "VM név",
+                4,
+                false
+              ],
+              [
+                "Debian 12 image",
+                3,
+                false
+              ],
+              [
+                "Futó állapot",
+                3,
+                false
+              ]
+            ]
+          }
+        },
+        {
+          "version": 2,
+          "startedAt": 1796394920166,
+          "submittedAt": 1796394984813,
+          "answer": "",
+          "result": {
+            "status": "ready",
+            "score": 10,
+            "max": 10,
+            "checks": [
+              [
+                "VM név",
+                4,
+                true
+              ],
+              [
+                "Debian 12 image",
+                3,
+                true
+              ],
+              [
+                "Futó állapot",
+                3,
+                true
+              ]
+            ]
+          }
+        }
+      ],
+      "draft": "",
+      "openedAt": null
+    },
+    {
+      "id": "nsg",
+      "title": "NSG szabály",
+      "points": 10,
+      "depends": [
+        "vm"
+      ],
+      "attempts": [
+        {
+          "version": 1,
+          "startedAt": 1796394990398,
+          "submittedAt": 1796395041087,
+          "answer": "",
+          "result": {
+            "status": "review",
+            "score": 7,
+            "max": 10,
+            "checks": [
+              [
+                "NIC NSG",
+                3,
+                true
+              ],
+              [
+                "TCP 8080 engedélyező szabály",
+                4,
+                true
+              ],
+              [
+                "Forrás IP ellenőrzése – oktatói",
+                3,
+                null
+              ]
+            ]
+          }
+        }
+      ],
+      "draft": "",
+      "openedAt": null
+    },
+    {
+      "id": "web",
+      "title": "Webkiszolgáló",
+      "points": 10,
+      "depends": [
+        "vm",
+        "nsg"
+      ],
+      "attempts": [
+        {
+          "version": 1,
+          "startedAt": 1796395060013,
+          "submittedAt": 1796395524484,
+          "answer": "",
+          "result": {
+            "status": "ready",
+            "score": 10,
+            "max": 10,
+            "checks": [
+              [
+                "HTTP 200",
+                5,
+                true
+              ],
+              [
+                "Egyedi tartalom",
+                5,
+                true
+              ]
+            ]
+          }
+        }
+      ],
+      "draft": "",
+      "openedAt": null
+    }
+  ]
+}

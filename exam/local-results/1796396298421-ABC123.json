@@ -1,0 +1,293 @@
+{
+  "neptun": "ABC123",
+  "duration": 1800,
+  "expectedIp": null,
+  "vmName": "exam-abc123",
+  "marker": "EXAM-0D8E97D6",
+  "precheck": {
+    "status": "pass",
+    "vmCount": 0,
+    "publicIp": "62.201.109.121",
+    "ipSource": "client"
+  },
+  "subscription": "caab41a0-c949-42f4-97cf-6073509984e5",
+  "startedAt": 1796396427553,
+  "deadline": 1796398227553,
+  "closed": true,
+  "active": null,
+  "jobs": [
+    {
+      "id": "2bfc189e-75cf-4c20-a6ee-79e26ac533e2",
+      "kind": "precheck",
+      "attempt": null,
+      "status": "complete",
+      "createdAt": 1796396350543,
+      "evidence": {
+        "publicIp": "62.201.109.121",
+        "vmCount": 1,
+        "subscription": "caab41a0-c949-42f4-97cf-6073509984e5"
+      },
+      "finishedAt": 1796396353833
+    },
+    {
+      "id": "5b3cfae9-13d2-48c2-a5b3-f6ad63b90fee",
+      "kind": "precheck",
+      "attempt": null,
+      "status": "complete",
+      "createdAt": 1796396421221,
+      "evidence": {
+        "publicIp": "62.201.109.121",
+        "vmCount": 0,
+        "subscription": "caab41a0-c949-42f4-97cf-6073509984e5"
+      },
+      "finishedAt": 1796396424563
+    },
+    {
+      "id": "00323baa-5074-4ab1-8acb-428192f40937",
+      "kind": "vm",
+      "attempt": 1,
+      "status": "complete",
+      "createdAt": 1796396617899,
+      "evidence": {
+        "found": false,
+        "rules": [],
+        "subscription": "caab41a0-c949-42f4-97cf-6073509984e5"
+      },
+      "finishedAt": 1796396620643
+    },
+    {
+      "id": "64e5ffc4-652d-41e3-bcd8-9ca1cad9643b",
+      "kind": "nsg",
+      "attempt": 1,
+      "status": "complete",
+      "createdAt": 1796396654239,
+      "evidence": {
+        "found": false,
+        "rules": [],
+        "subscription": "caab41a0-c949-42f4-97cf-6073509984e5"
+      },
+      "finishedAt": 1796396656490
+    },
+    {
+      "id": "3781d610-5a73-42d9-9052-15e59ff58d23",
+      "kind": "web",
+      "attempt": 1,
+      "status": "complete",
+      "createdAt": 1796396672710,
+      "evidence": {
+        "found": false,
+        "rules": [],
+        "subscription": "caab41a0-c949-42f4-97cf-6073509984e5"
+      },
+      "finishedAt": 1796396673962
+    }
+  ],
+  "tasks": [
+    {
+      "id": "vm",
+      "title": "Debian 12 virtuális gép",
+      "points": 10,
+      "depends": [],
+      "attempts": [
+        {
+          "version": 1,
+          "startedAt": 1796396430850,
+          "submittedAt": 1796396617899,
+          "answer": "",
+          "result": {
+            "status": "ready",
+            "score": 0,
+            "max": 10,
+            "checks": [
+              [
+                "VM név",
+                4,
+                false
+              ],
+              [
+                "Debian 12 image",
+                3,
+                false
+              ],
+              [
+                "Futó állapot",
+                3,
+                false
+              ]
+            ]
+          }
+        }
+      ],
+      "draft": "",
+      "openedAt": null
+    },
+    {
+      "id": "nsg",
+      "title": "NSG szabály",
+      "points": 10,
+      "depends": [
+        "vm"
+      ],
+      "attempts": [
+        {
+          "version": 1,
+          "startedAt": 1796396623581,
+          "submittedAt": 1796396654239,
+          "answer": "",
+          "result": {
+            "status": "ready",
+            "score": 0,
+            "max": 10,
+            "checks": [
+              [
+                "NIC NSG",
+                3,
+                false
+              ],
+              [
+                "Kifejezett TCP 8080 engedélyező szabály",
+                4,
+                false
+              ],
+              [
+                "Forrás IPv4 (egy cím vagy /32)",
+                3,
+                false
+              ]
+            ]
+          }
+        }
+      ],
+      "draft": "",
+      "openedAt": null
+    },
+    {
+      "id": "web",
+      "title": "Webkiszolgáló",
+      "points": 10,
+      "depends": [
+        "vm",
+        "nsg"
+      ],
+      "attempts": [
+        {
+          "version": 1,
+          "startedAt": 1796396664836,
+          "submittedAt": 1796396672710,
+          "answer": "",
+          "result": {
+            "status": "ready",
+            "score": 0,
+            "max": 10,
+            "checks": [
+              [
+                "HTTP 200",
+                5,
+                false
+              ],
+              [
+                "Egyedi tartalom",
+                5,
+                false
+              ]
+            ]
+          }
+        }
+      ],
+      "draft": "",
+      "openedAt": null
+    }
+  ],
+  "summary": {
+    "schemaVersion": 2,
+    "neptun": "ABC123",
+    "closed": true,
+    "maxPoints": 30,
+    "autoScore": 0,
+    "unresolvedPoints": 0,
+    "percentage": 0,
+    "reviewRequired": false,
+    "complete": true,
+    "tasks": [
+      {
+        "id": "vm",
+        "title": "Debian 12 virtuális gép",
+        "maxPoints": 10,
+        "attempts": 1,
+        "latestVersion": 1,
+        "status": "ready",
+        "score": 0,
+        "unresolvedPoints": 0,
+        "activeSeconds": 187,
+        "checks": [
+          [
+            "VM név",
+            4,
+            false
+          ],
+          [
+            "Debian 12 image",
+            3,
+            false
+          ],
+          [
+            "Futó állapot",
+            3,
+            false
+          ]
+        ]
+      },
+      {
+        "id": "nsg",
+        "title": "NSG szabály",
+        "maxPoints": 10,
+        "attempts": 1,
+        "latestVersion": 1,
+        "status": "ready",
+        "score": 0,
+        "unresolvedPoints": 0,
+        "activeSeconds": 31,
+        "checks": [
+          [
+            "NIC NSG",
+            3,
+            false
+          ],
+          [
+            "Kifejezett TCP 8080 engedélyező szabály",
+            4,
+            false
+          ],
+          [
+            "Forrás IPv4 (egy cím vagy /32)",
+            3,
+            false
+          ]
+        ]
+      },
+      {
+        "id": "web",
+        "title": "Webkiszolgáló",
+        "maxPoints": 10,
+        "attempts": 1,
+        "latestVersion": 1,
+        "status": "ready",
+        "score": 0,
+        "unresolvedPoints": 0,
+        "activeSeconds": 8,
+        "checks": [
+          [
+            "HTTP 200",
+            5,
+            false
+          ],
+          [
+            "Egyedi tartalom",
+            5,
+            false
+          ]
+        ]
+      }
+    ]
+  }
+}

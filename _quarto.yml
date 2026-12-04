@@ -51,7 +51,9 @@ website:
         text: 10. hét
       - href: weeks/week11/index.qmd
         text: 11. hét
-      - text: Projekt      
+      - text: Projekt
+      - href: weeks/week12/ai-free-mintak.qmd
+        text: Félévzáró – AI-free minták      
         menu:
           - text: Projektkiírás
             href: projekt-beadas/projektkiiras.pdf

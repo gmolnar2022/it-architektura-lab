@@ -1,0 +1,97 @@
+{
+  "neptun": "ABC123",
+  "duration": 1800,
+  "expectedIp": null,
+  "vmName": "exam-abc123",
+  "marker": "EXAM-3E0B001A",
+  "precheck": null,
+  "subscription": null,
+  "startedAt": null,
+  "deadline": null,
+  "closed": false,
+  "active": null,
+  "jobs": [],
+  "tasks": [
+    {
+      "id": "vm",
+      "title": "Debian 12 virtuális gép",
+      "points": 10,
+      "depends": [],
+      "attempts": [],
+      "draft": "",
+      "openedAt": null
+    },
+    {
+      "id": "nsg",
+      "title": "NSG szabály",
+      "points": 10,
+      "depends": [
+        "vm"
+      ],
+      "attempts": [],
+      "draft": "",
+      "openedAt": null
+    },
+    {
+      "id": "web",
+      "title": "Webkiszolgáló",
+      "points": 10,
+      "depends": [
+        "vm",
+        "nsg"
+      ],
+      "attempts": [],
+      "draft": "",
+      "openedAt": null
+    }
+  ],
+  "summary": {
+    "schemaVersion": 2,
+    "neptun": "ABC123",
+    "closed": false,
+    "maxPoints": 30,
+    "autoScore": 0,
+    "unresolvedPoints": 30,
+    "percentage": null,
+    "reviewRequired": false,
+    "complete": false,
+    "tasks": [
+      {
+        "id": "vm",
+        "title": "Debian 12 virtuális gép",
+        "maxPoints": 10,
+        "attempts": 0,
+        "latestVersion": null,
+        "status": "not_started",
+        "score": null,
+        "unresolvedPoints": 10,
+        "activeSeconds": 0,
+        "checks": []
+      },
+      {
+        "id": "nsg",
+        "title": "NSG szabály",
+        "maxPoints": 10,
+        "attempts": 0,
+        "latestVersion": null,
+        "status": "not_started",
+        "score": null,
+        "unresolvedPoints": 10,
+        "activeSeconds": 0,
+        "checks": []
+      },
+      {
+        "id": "web",
+        "title": "Webkiszolgáló",
+        "maxPoints": 10,
+        "attempts": 0,
+        "latestVersion": null,
+        "status": "not_started",
+        "score": null,
+        "unresolvedPoints": 10,
+        "activeSeconds": 0,
+        "checks": []
+      }
+    ]
+  }
+}

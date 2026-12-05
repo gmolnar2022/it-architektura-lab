@@ -59,6 +59,8 @@ website:
             text: AI-free mintafeladatsorok
           - href: weeks/week12/ai-free-cheat-sheet.qmd
             text: AI-free cheat sheet
+          - href: https://itarch-backend-fpdsf6brfpanf5d8.northeurope-01.azurewebsites.net/api/itarchExamPilot
+            text: AI-assisted mintafeladatsorok
       - href: projekt-beadas/index.qmd
         text: Projekt beadás       
 

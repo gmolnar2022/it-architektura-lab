@@ -27,8 +27,6 @@ website:
     left:
       - href: utemterv.qmd
         text: Ütemterv
-      - href: index.qmd
-        text: Kezdőlap
       - href: weeks/week01/index.qmd
         text: 1. hét
       - href: weeks/week02/index.qmd
@@ -58,7 +56,7 @@ website:
         text: Projekt beadás       
 
     right:
-      - text: "Eredményeim"
+      - text: "Összesítés"
         href: https://itarch-backend-fpdsf6brfpanf5d8.northeurope-01.azurewebsites.net/api/itarchStudentDashboard
 
   sidebar:

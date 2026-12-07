@@ -33,3 +33,21 @@ export async function semesterApi(body, key) {
   if (!response.ok || !data) throw Error(data?.error || `HTTP ${response.status}`);
   return data;
 }
+
+// v0.9.4 dashboard endpoint: anonymous HTTP route, authenticated by the
+// existing ITarch teacher secret. Do not send project/function keys here.
+export async function passwordApi(body) {
+  if (!credentials) throw Error('Jelentkezz be.');
+  const response = await fetch(base.replace(/itarchTeacherProjects$/, 'itarchSemesterDashboard'), {
+    method: 'POST', headers: {'Content-Type': 'application/json', 'x-itarch-teacher-secret': credentials.secret},
+    body: JSON.stringify(body), cache: 'no-store', redirect: 'error'
+  });
+  const data = await response.json().catch(() => null);
+  if (!response.ok || !data) throw Error(data?.error || `HTTP ${response.status}`);
+  return data;
+}
+export const dashboardLinks = Object.freeze({
+  student: base.replace(/itarchTeacherProjects$/, 'itarchStudentDashboard'),
+  teacher: base.replace(/itarchTeacherProjects$/, 'itarchSemesterDashboard'),
+  exam: base.replace(/itarchTeacherProjects$/, 'itarchFinalExam?view=dashboard')
+});

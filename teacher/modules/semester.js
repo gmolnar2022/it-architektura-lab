@@ -188,7 +188,7 @@ function semesterView(host, group, editFinal) {
     p.output.replaceChildren();
     if (!state) return;
     const headings = editFinal ? ['Hallgató','Neptun','Félévzáró ZH (%)',''] :
-      ['Hallgató','Neptun','Csoport',...componentNames,'Alap / 100','Órai bónusz','Kahoot-bónusz','Beszámított bónusz','Jelenlegi pont','Hátralévő súly'];
+      ['Hallgató','Neptun','Csoport',...componentNames,'AI-free / 50','AI-assisted / 50','Vizsga %','Alap / 100','Órai bónusz','Kahoot-bónusz','Beszámított bónusz','Jelenlegi pont','Hátralévő súly'];
     const body = table(p.output, headings);
     const students = [...state.students].sort((a,b)=>a.name.localeCompare(b.name,'hu'));
     for (const student of students) {
@@ -197,6 +197,7 @@ function semesterView(host, group, editFinal) {
       element(row,'td',student.id);
       if (!editFinal) {
         const values = [student.group,...student.components.map(item=>number(item.contribution)),
+          number(student.exam?.free),number(student.exam?.assisted),number(student.exam?.percent)+(student.exam?.source==='manual'?' (kézi)':student.exam?.status==='mismatch'?' (eltérés)':''),
           number(student.earnedBasePoints),number(student.classworkBonus),number(student.kahootBonus),
           number(student.bonus),number(student.earnedPointsWithBonus),number(student.remainingWeight)+'%'];
         values.forEach(value=>element(row,'td',value));

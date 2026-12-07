@@ -8,7 +8,6 @@ project:
     - hf01\index.qmd
     - projekt-beadas/index.qmd
     - teacher/index.qmd
-    - teacher/practice-stats.qmd
   resources:
     - config/**
     - files/**
@@ -19,7 +18,8 @@ project:
     - teacher/*.js
     - teacher/*.css
     - teacher/modules/**
-    - weeks/week12/pdf/*.pdf
+    - weeks/week12/pdf/**
+    - weeks/week12/scripts/**
 
 website:
   title: "IT Architektúra – Gyakorlatok"
@@ -53,16 +53,46 @@ website:
         text: 10. hét
       - href: weeks/week11/index.qmd
         text: 11. hét
-      - text: "12. hét"
-        menu:
-          - href: weeks/week12/ai-free-mintak.qmd
-            text: AI-free mintafeladatsorok
-          - href: weeks/week12/ai-free-cheat-sheet.qmd
-            text: AI-free cheat sheet
-          - href: https://itarch-backend-fpdsf6brfpanf5d8.northeurope-01.azurewebsites.net/api/itarchExamPilot
-            text: AI-assisted mintafeladatsorok
+      - sidebar:week12
       - href: projekt-beadas/index.qmd
         text: Projekt beadás       
+
+    right:
+      - text: "Eredményeim"
+        href: https://itarch-backend-fpdsf6brfpanf5d8.northeurope-01.azurewebsites.net/api/itarchStudentDashboard
+
+  sidebar:
+    - id: week12
+      title: "12. hét"
+      style: docked
+      collapse-level: 1
+      contents:
+        - section: "Gyakorlás"
+          contents:
+            - text: "AI-free"
+              href: weeks/week12/ai-free-mintak.qmd
+            - text: "AI-assisted"
+              href: https://itarch-backend-fpdsf6brfpanf5d8.northeurope-01.azurewebsites.net/api/itarchExamPilot
+        - section: "Vizsga"
+          contents:
+            - text: "AI-free"
+              href: https://itarch-backend-fpdsf6brfpanf5d8.northeurope-01.azurewebsites.net/api/itarchFinalExam
+            - text: "AI-assisted"
+              href: https://itarch-backend-fpdsf6brfpanf5d8.northeurope-01.azurewebsites.net/api/itarchFinalExam?view=assisted
+        - section: "Letöltések"
+          contents:
+            - text: "Cheat sheet 1 – A – Azure / Debian 12"
+              href: weeks/week12/pdf/cheat-sheet_A_Azure_Debian12.pdf
+            - text: "Cheat sheet 2 – B – Azure / Windows 11"
+              href: weeks/week12/pdf/cheat-sheet_B_Azure_Windows11.pdf
+            - text: "Cheat sheet 3 – C – Azure / Windows Server 2025"
+              href: weeks/week12/pdf/cheat-sheet_C_Azure_WindowsServer2025.pdf
+            - text: "Cheat sheet 4 – D – AWS / Linux"
+              href: weeks/week12/pdf/cheat-sheet_D_AWS_Linux.pdf
+            - text: "PowerShell telepítő"
+              href: weeks/week12/scripts/install_vm.ps1
+            - text: "Bash telepítő"
+              href: weeks/week12/scripts/create-vm.sh
 
 format:
   html:

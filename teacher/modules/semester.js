@@ -190,6 +190,7 @@ const componentNames = ['ZH1 / 15','ZH2 / 15','HF / 10','Projekt / 20','Félévz
 function semesterView(host, group, editFinal) {
   const p = panel(host, editFinal ? 'Félévzáró ZH – korábbi összesített felülbírálás' : 'Féléves eredmények');
   if(editFinal){const a=element(p.tools,'a','Vizsgavezérlő – egyéni és csoportos véglegesítés');a.href=dashboardLinks.exam;a.target='_blank';a.rel='noopener';}else element(host,'p','Üres módosítás = eredeti pont. Mentés után a többi, még nem mentett szerkesztés elvész.');
+  if(!editFinal){const a=element(p.tools,'a','Hallgatói dashboardok – lapozható előnézet');a.href=dashboardLinks.teacher+'?view=student-preview';a.target='_blank';a.rel='noopener';}
   let stopWideScroll = () => {};
   if (!editFinal) {
     const styles = element(host, 'style');

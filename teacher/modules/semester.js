@@ -1,4 +1,4 @@
-import {semesterApi} from '../api.js';
+import {semesterApi, dashboardLinks} from '../api.js';
 import {readWorkbookRows} from './midterms.js';
 
 let key = '';
@@ -168,7 +168,8 @@ export function kahoot(host) {
 const componentNames = ['ZH1 / 15','ZH2 / 15','HF / 10','Projekt / 20','Félévzáró ZH / 40'];
 
 function semesterView(host, group, editFinal) {
-  const p = panel(host, editFinal ? 'Félévzáró ZH' : 'Féléves eredmények');
+  const p = panel(host, editFinal ? 'Félévzáró ZH – korábbi összesített felülbírálás' : 'Féléves eredmények');
+  if(editFinal){const a=element(p.tools,'a','Vizsgavezérlő – egyéni és csoportos véglegesítés');a.href=dashboardLinks.exam;a.target='_blank';a.rel='noopener';}else element(host,'p','Üres módosítás = eredeti pont. Mentés után a többi, még nem mentett szerkesztés elvész.');
   const scope = element(element(p.tools,'label','Csoport '),'select');
   element(scope,'option',group).value = group;
   element(scope,'option','Összes').value = 'ALL';
@@ -188,7 +189,7 @@ function semesterView(host, group, editFinal) {
     p.output.replaceChildren();
     if (!state) return;
     const headings = editFinal ? ['Hallgató','Neptun','Félévzáró ZH (%)',''] :
-      ['Hallgató','Neptun','Csoport',...componentNames,'AI-free / 50','AI-assisted / 50','Vizsga %','Alap / 100','Órai bónusz','Kahoot-bónusz','Beszámított bónusz','Jelenlegi pont','Hátralévő súly'];
+      ['Név','Neptun','Csoport','Hiányzások száma','ZH1 /15','ZH2 /15','HF /10','PROJEKT /20','PROJEKT mód. /20','FÉLÉVZÁRÓ1 /20','FÉLÉVZÁRÓ1 mód. /20','FÉLÉVZÁRÓ2 /20','FÉLÉVZÁRÓ2 mód. /20','BÓNUSZ','ÖSSZESEN','ÉRTÉKELÉS','STÁTUSZ'];
     const body = table(p.output, headings);
     const students = [...state.students].sort((a,b)=>a.name.localeCompare(b.name,'hu'));
     for (const student of students) {
@@ -196,11 +197,12 @@ function semesterView(host, group, editFinal) {
       element(row,'th',student.name).scope = 'row';
       element(row,'td',student.id);
       if (!editFinal) {
-        const values = [student.group,...student.components.map(item=>number(item.contribution)),
-          number(student.exam?.free),number(student.exam?.assisted),number(student.exam?.percent)+(student.exam?.source==='manual'?' (kézi)':student.exam?.status==='mismatch'?' (eltérés)':''),
-          number(student.earnedBasePoints),number(student.classworkBonus),number(student.kahootBonus),
-          number(student.bonus),number(student.earnedPointsWithBonus),number(student.remainingWeight)+'%'];
-        values.forEach(value=>element(row,'td',value));
+        const r=student.review;if(!r){element(row,'td','Backend frissítése szükséges.');continue;}
+        element(row,'td',student.group);const abs=element(row,'td',number(r.absences));abs.style.background=({red:'#fee2e2',yellow:'#fef3c7',green:'#dcfce7'})[r.attendanceColor]||'';abs.title=r.attendanceComplete?'':'Hiányos jelenléti adatok';[number(r.zh1),number(r.zh2),number(r.homework)].forEach(v=>element(row,'td',v));
+        const inputs={};for(const k of ['project','free','assisted']){element(row,'td',number(r.original[k]));const input=element(element(row,'td'),'input');input.type='number';input.min=0;input.max=20;input.step=.01;input.style.width='82px';input.value=r.overrides[k]??'';input.placeholder=number(r.original[k]);input.title='Üres = eredeti pontszám';inputs[k]=input;}
+        element(row,'td',number(student.bonus));element(row,'td',number(r.total));element(row,'td',r.evaluation);
+        const cell=element(row,'td');element(cell,'span',r.status+(r.decision==='accept'?' · Elfogadta':r.decision==='notice'?' · Észrevétel':''));if(r.legacyConflict||r.mismatch)element(cell,'div','Vizsgarészek egyeztetendők');
+        const save=p.button(cell,'Mentés',async()=>{const values={};for(const [k,x] of Object.entries(inputs)){if(!x.checkValidity())throw Error('0–20 pont szükséges.');values[k]=x.value===''?null:x.valueAsNumber;}await p.call({action:'reviewSave',id:student.id,values,revision:state.reviewRevision});await load();});save.disabled=true;Object.values(inputs).forEach(x=>x.oninput=()=>{save.disabled=false;});
         continue;
       }
       const existing = student.finalPercent;

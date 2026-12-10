@@ -165,11 +165,59 @@ export function kahoot(host) {
   return p.cleanup;
 }
 
+// Layout only: synchronized horizontal scrollbars above and below the table.
+function wireWideScroll(top, view) {
+  const spacer = top.firstElementChild;
+  const sync = () => {
+    const width = view.scrollWidth;
+    top.hidden = width <= view.clientWidth + 1;
+    spacer.style.width = width + 'px';
+    if (top.scrollLeft !== view.scrollLeft) top.scrollLeft = view.scrollLeft;
+  };
+  top.addEventListener('scroll', () => { if (view.scrollLeft !== top.scrollLeft) view.scrollLeft = top.scrollLeft; });
+  view.addEventListener('scroll', () => { if (top.scrollLeft !== view.scrollLeft) top.scrollLeft = view.scrollLeft; });
+  const observer = new ResizeObserver(sync);
+  observer.observe(view);
+  const watchTable = () => { observer.disconnect(); observer.observe(view); if (view.firstElementChild) observer.observe(view.firstElementChild); sync(); };
+  const mutation = new MutationObserver(watchTable);
+  mutation.observe(view, {childList:true});
+  watchTable();
+  return () => { observer.disconnect(); mutation.disconnect(); };
+}
+
 const componentNames = ['ZH1 / 15','ZH2 / 15','HF / 10','Projekt / 20','Félévzáró ZH / 40'];
 
 function semesterView(host, group, editFinal) {
   const p = panel(host, editFinal ? 'Félévzáró ZH – korábbi összesített felülbírálás' : 'Féléves eredmények');
   if(editFinal){const a=element(p.tools,'a','Vizsgavezérlő – egyéni és csoportos véglegesítés');a.href=dashboardLinks.exam;a.target='_blank';a.rel='noopener';}else element(host,'p','Üres módosítás = eredeti pont. Mentés után a többi, még nem mentett szerkesztés elvész.');
+  let stopWideScroll = () => {};
+  if (!editFinal) {
+    const styles = element(host, 'style');
+    styles.textContent = `
+      #itarch-teacher:has(.itarch-semester-wide){max-width:none;width:100%;min-width:0}
+      #quarto-document-content:has(.itarch-semester-wide){max-width:none;min-width:0;width:100%}
+      #itarch-teacher:has(.itarch-semester-wide) #module{min-width:0;max-width:100%}
+      #itarch-teacher .itarch-semester-wide{width:100%;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain}
+      #itarch-teacher .itarch-semester-top{width:100%;max-width:100%;min-width:0;height:20px;overflow-x:scroll;overflow-y:hidden;margin:5px 0;overscroll-behavior-x:contain}
+      #itarch-teacher .itarch-semester-top>div{height:1px}
+      #itarch-teacher .itarch-semester-top[hidden]{display:none!important}
+      #itarch-teacher .itarch-semester-top:focus-visible,#itarch-teacher .itarch-semester-wide:focus-visible{outline:2px solid #175f88;outline-offset:-2px}
+      #itarch-teacher .itarch-semester-wide table{table-layout:auto;width:max-content;min-width:max(100%,1950px)}
+      #itarch-teacher .itarch-semester-wide th,#itarch-teacher .itarch-semester-wide td{white-space:nowrap;overflow-wrap:normal;word-break:normal}
+      #itarch-teacher .itarch-semester-wide th:first-child{min-width:190px}
+      #itarch-teacher .itarch-semester-wide td:last-child{min-width:170px}
+    `;
+    p.output.classList.add('itarch-semester-wide');
+    p.output.tabIndex = 0;
+    p.output.setAttribute('role','region');
+    p.output.setAttribute('aria-label','Féléves összesítés – vízszintesen görgethető');
+    const top = document.createElement('div');
+    top.className = 'itarch-semester-top'; top.hidden = true; top.tabIndex = 0;
+    top.setAttribute('role','region'); top.setAttribute('aria-label','Féléves összesítés felső vízszintes görgetősávja');
+    top.append(document.createElement('div'));
+    p.output.before(top);
+    stopWideScroll = wireWideScroll(top, p.output);
+  }
   const scope = element(element(p.tools,'label','Csoport '),'select');
   element(scope,'option',group).value = group;
   element(scope,'option','Összes').value = 'ALL';
@@ -186,6 +234,7 @@ function semesterView(host, group, editFinal) {
   p.button(p.tools,'Betöltés',load);
   scope.onchange = () => {state = null; p.message.textContent = ''; render();};
   function render() {
+    const left = p.output.scrollLeft;
     p.output.replaceChildren();
     if (!state) return;
     const headings = editFinal ? ['Hallgató','Neptun','Félévzáró ZH (%)',''] :
@@ -220,8 +269,9 @@ function semesterView(host, group, editFinal) {
       save.disabled = true;
       input.oninput = () => {save.disabled = false;};
     }
+    p.output.scrollLeft = left;
   }
-  return p.cleanup;
+  return () => { stopWideScroll(); p.cleanup(); };
 }
 
 export const semester = (host, group) => semesterView(host, group, false);
